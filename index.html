@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="ACEPEDIA - Portal kedirgantaraan dan aerospace engineering profesional. Artikel mendalam tentang pesawat, manufaktur, sejarah penerbangan, dan teknologi dirgantara.">
+    <meta name="keywords" content="aerospace, pesawat, manufaktur, sejarah penerbangan, aerospace engineering, boeing, airbus, lockheed martin, F-35, 787 Dreamliner">
+    <meta name="author" content="ACEPEDIA">
+    <meta name="theme-color" content="#0a192f">
+    <title>ACEPEDIA - For the Aces of the Skies | Aerospace Engineering Hub</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Calibrating navigation systems...</p>
+            <div class="loading-progress">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Dark mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header / Navigation -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo">
+                <h1>ACEPEDIA</h1>
+                <span class="logo-tagline">Aerospace</span>
+            </div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="manufaktur.html" class="nav-link">Manufaktur</a></li>
+                    <li><a href="sejarah.html" class="nav-link">Sejarah</a></li>
+                    <li><a href="panduan.html" class="nav-link">Panduan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                </ul>
+                <div class="header-actions">
+                    <button class="search-toggle" id="searchToggle">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari artikel, pesawat, atau teknologi aerospace...">
+            <button id="closeSearch"><i class="fas fa-times"></i></button>
+            <div class="search-suggestions" id="searchSuggestions">
+                <div class="suggestion-category">Populer:</div>
+                <span class="suggestion-tag">F-35</span>
+                <span class="suggestion-tag">Boeing 787</span>
+                <span class="suggestion-tag">Airbus A380</span>
+                <span class="suggestion-tag">Aerodinamika</span>
+                <span class="suggestion-tag">Concorde</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1542296332-2e4473faf563?w=1920&h=1080&fit=crop" id="heroVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-airplane-flying-above-the-clouds-12191-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+            <div class="video-fallback"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-logo animate-fade">
+                <h1 class="brand-name">ACEPEDIA</h1>
+                <p class="slogan">For the Aces of the Skies</p>
+            </div>
+            <div class="hero-description">
+                <p class="desc-text">Platform referensi kedirgantaraan terdepan. Menyajikan analisis mendalam tentang aerospace engineering, teknologi manufaktur pesawat, serta warisan sejarah penerbangan dunia.</p>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-target="156">0</span>
+                    <span class="stat-label">Artikel</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="48">0</span>
+                    <span class="stat-label">Pesawat</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="32">0</span>
+                    <span class="stat-label">Manufaktur</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-target="12450">0</span>
+                    <span class="stat-label">Members</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#articles" class="btn-primary">Jelajahi Artikel <i class="fas fa-arrow-right"></i></a>
+                <a href="#featured-video" class="btn-outline">Watch Demo <i class="fas fa-play"></i></a>
+            </div>
+        </div>
+
+        <div class="scroll-indicator" id="scrollIndicator">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="#home">Beranda</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Artikel Unggulan</span>
+        </div>
+    </div>
+
+    <!-- Featured Articles Section -->
+    <section id="articles" class="featured-articles">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Latest Insights</span>
+                <h2 class="section-title">Artikel Unggulan</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">Wawasan eksklusif dari industri kedirgantaraan global</p>
+            </div>
+
+            <!-- Filter Bar (tanpa kategori Pilot) -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="teknologi">Teknologi</button>
+                <button class="filter-btn" data-filter="manufaktur">Manufaktur</button>
+                <button class="filter-btn" data-filter="sejarah">Sejarah</button>
+                <button class="filter-btn" data-filter="panduan">Panduan</button>
+            </div>
+
+            <div class="articles-grid" id="articlesGrid"></div>
+
+            <div class="skeleton-grid" id="skeletonGrid" style="display: none;">
+                <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-title"></div><div class="skeleton-text"></div></div>
+                <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-title"></div><div class="skeleton-text"></div></div>
+                <div class="skeleton-card"><div class="skeleton-image"></div><div class="skeleton-title"></div><div class="skeleton-text"></div></div>
+            </div>
+
+            <div class="load-more" id="loadMoreBtn">
+                <button class="btn-secondary">Muat Lebih Banyak <i class="fas fa-sync-alt"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Video Section -->
+    <section id="featured-video" class="featured-video">
+        <div class="container">
+            <div class="video-wrapper">
+                <div class="video-text">
+                    <span class="section-badge">Exclusive Content</span>
+                    <h2>Inside The Cockpit: F-35 Lightning II</h2>
+                    <p>Eksklusif wawancara dengan pilot uji coba Lockheed Martin tentang pengalaman terbang jet tempur generasi kelima.</p>
+                    <div class="video-meta">
+                        <span><i class="far fa-clock"></i> 24:32 menit</span>
+                        <span><i class="far fa-calendar"></i> Mei 2026</span>
+                    </div>
+                </div>
+                <div class="video-thumbnail">
+                    <img src="https://images.unsplash.com/photo-1544717305-38b9141d7f1e?w=600&h=400&fit=crop" alt="F-35 Cockpit">
+                    <button class="play-btn" id="playVideoBtn">
+                        <i class="fas fa-play"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Showcase (tanpa Pilot) -->
+    <section class="categories-showcase">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Jelajahi Topik</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="categories-grid">
+                <a href="manufacturers.html" class="category-card">
+                    <div class="category-icon"><i class="fas fa-industry"></i></div>
+                    <h3>Manufaktur</h3>
+                    <p>Boeing, Airbus, Lockheed, dan lainnya</p>
+                    <span class="category-count">32 Artikel</span>
+                </a>
+                <a href="history.html" class="category-card">
+                    <div class="category-icon"><i class="fas fa-landmark"></i></div>
+                    <h3>Sejarah</h3>
+                    <p>Peristiwa penting dan evolusi penerbangan</p>
+                    <span class="category-count">28 Artikel</span>
+                </a>
+                <a href="guides.html" class="category-card">
+                    <div class="category-icon"><i class="fas fa-graduation-cap"></i></div>
+                    <h3>Panduan</h3>
+                    <p>Dasar-dasar aerodinamika hingga navigasi</p>
+                    <span class="category-count">36 Artikel</span>
+                </a>
+                <a href="technology.html" class="category-card">
+                    <div class="category-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Teknologi</h3>
+                    <p>Avionik, mesin jet, dan inovasi terbaru</p>
+                    <span class="category-count">44 Artikel</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Yang Mereka Katakan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card active">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"ACEPEDIA adalah sumber referensi terbaik untuk dunia aerospace di Indonesia. Kontennya mendalam dan akurat."</p>
+                    <h4>Capt. Andi Wijaya</h4>
+                    <span>Pilot B737, Garuda Indonesia</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Sebagai mahasiswa aerospace engineering, website ini membantu saya memahami konsep-konsep kompleks dengan mudah."</p>
+                    <h4>Dr. Sarah Mardiyah</h4>
+                    <span>Dosen ITB, Aerospace Engineering</span>
+                </div>
+                <div class="testimonial-card">
+                    <i class="fas fa-quote-left"></i>
+                    <p>"Artikel tentang manufaktur pesawat sangat detail. Sempurna untuk enthusiast dan profesional."</p>
+                    <h4>Rangga P.</h4>
+                    <span>Aviation Enthusiast</span>
+                </div>
+            </div>
+            <div class="testimonial-dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-paper-plane newsletter-icon"></i>
+                <h3>Bergabung dengan Komunitas ACE</h3>
+                <p>Dapatkan update artikel eksklusif, analisis aerospace, dan berita industri setiap minggu.</p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <div class="form-group">
+                        <input type="text" placeholder="Nama lengkap" id="subscriberName">
+                        <input type="email" placeholder="Email profesional" id="subscriberEmail" required>
+                    </div>
+                    <button type="submit">Berlangganan <i class="fas fa-paper-plane"></i></button>
+                </form>
+                <p class="privacy-note"><i class="fas fa-lock"></i> No spam. Hanya konten berkualitas untuk para ace of the skies.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (tanpa link Pilot) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-logo">ACEPEDIA</h3>
+                    <p class="footer-desc">Platform referensi kedirgantaraan terdepan untuk para profesional dan penggemar aerospace engineering.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Eksplorasi</h4>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="manufacturers.html">Manufaktur</a></li>
+                        <li><a href="history.html">Sejarah</a></li>
+                        <li><a href="guides.html">Panduan</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Sumber Daya</h4>
+                    <ul>
+                        <li><a href="glossary.html">Glosarium</a></li>
+                        <li><a href="whitepapers.html">Whitepapers</a></li>
+                        <li><a href="webinar.html">Webinar</a></li>
+                        <li><a href="careers.html">Karir</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> hello@acepedia.com</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta Aerospace Hub</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 ACEPEDIA. All rights reserved. For the Aces of the Skies.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ==================== DATA ARTIKEL (Tanpa Pilot) ====================
+        const articlesData = [
+            { id: 1, title: "F-35 Lightning II: Generasi Kelima Silent Strike", category: "teknologi", date: "18 Mei 2026", views: 2400, excerpt: "Analisis mendalam tentang kemampuan stealth, avionik canggih, dan peran strategis pesawat tempur paling canggih abad ini.", image: "https://images.unsplash.com/photo-1542296332-2e4473faf563?w=600&h=400&fit=crop", url: "article-f35.html" },
+            { id: 2, title: "Boeing 787 Dreamliner: Revolusi Komposit", category: "manufaktur", date: "15 Mei 2026", views: 1800, excerpt: "Bagaimana material komposit dan teknologi bleedless engine mengubah efisiensi bahan bakar serta kenyamanan kabin penumpang.", image: "https://images.unsplash.com/photo-1501432377862-3d0432b87a14?w=600&h=400&fit=crop", url: "article-787.html" },
+            { id: 3, title: "Kisah Wright Bersaudara: 12 Detik yang Mengubah Dunia", category: "sejarah", date: "10 Mei 2026", views: 2200, excerpt: "Dari bengkel sepeda ke Kitty Hawk, bagaimana tekad dan inovasi melahirkan era penerbangan modern.", image: "https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?w=600&h=400&fit=crop", url: "article-wright.html" },
+            { id: 4, title: "Airbus A380: Raja Langit yang Terlupakan?", category: "manufaktur", date: "8 Mei 2026", views: 1500, excerpt: "Mengapa pesawat double-decker terbesar di dunia ini mengakhiri produksi lebih cepat? Analisis bisnis dan teknik.", image: "https://images.unsplash.com/photo-1586268116900-0324a7d98788?w=600&h=400&fit=crop", url: "article-a380.html" },
+            { id: 5, title: "Dasar Aerodinamika: Gaya yang Membuat Pesawat Terbang", category: "panduan", date: "5 Mei 2026", views: 4200, excerpt: "Penjelasan sederhana lift, drag, thrust, weight untuk pemula yang ingin mendalami prinsip penerbangan.", image: "https://images.unsplash.com/photo-1530521954074-e64f6810b32d?w=600&h=400&fit=crop", url: "article-aerodynamics.html" },
+            { id: 6, title: "SR-71 Blackbird: Pesawat Mata-mata Tak Terbendung", category: "sejarah", date: "3 Mei 2026", views: 2900, excerpt: "Kisah pesawat pengintai tercepat sepanjang masa yang masih menjadi legenda hingga kini.", image: "https://images.unsplash.com/photo-1544717305-38b9141d7f1e?w=600&h=400&fit=crop", url: "article-sr71.html" },
+            { id: 7, title: "Cara Membaca METAR untuk Penerbang Pemula", category: "panduan", date: "30 April 2026", views: 3800, excerpt: "Panduan lengkap memahami laporan cuaca penerbangan METAR dan penggunaannya dalam perencanaan penerbangan.", image: "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=600&h=400&fit=crop", url: "article-metar.html" },
+            { id: 8, title: "Northrop Grumman B-21 Raider: Penerus Spirit", category: "teknologi", date: "28 April 2026", views: 2100, excerpt: "Mengintip pesawat pengebom siluman generasi terbaru Amerika Serikat yang akan menggantikan B-2 Spirit.", image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=600&h=400&fit=crop", url: "article-b21.html" }
+        ];
+
+        let currentPage = 1;
+        const articlesPerPage = 6;
+        let currentFilter = "all";
+
+        // Loading screen
+        window.addEventListener('load', () => {
+            const loadingScreen = document.getElementById('loadingScreen');
+            const progressBar = document.querySelector('.progress-bar');
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        loadingScreen.style.opacity = '0';
+                        setTimeout(() => { loadingScreen.style.display = 'none'; }, 500);
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+            }, 200);
+        });
+
+        // Render articles
+        function renderArticles() {
+            let filteredArticles = currentFilter === "all" 
+                ? articlesData 
+                : articlesData.filter(a => a.category === currentFilter);
+            
+            const start = 0;
+            const end = currentPage * articlesPerPage;
+            const articlesToShow = filteredArticles.slice(start, end);
+            
+            const grid = document.getElementById('articlesGrid');
+            grid.innerHTML = articlesToShow.map(article => `
+                <article class="article-card" data-category="${article.category}">
+                    <div class="card-image">
+                        <img src="${article.image}" alt="${article.title}" loading="lazy">
+                        <div class="card-category">${article.category.charAt(0).toUpperCase() + article.category.slice(1)}</div>
+                    </div>
+                    <div class="card-content">
+                        <h3>${article.title}</h3>
+                        <p class="card-excerpt">${article.excerpt}</p>
+                        <div class="card-meta">
+                            <span><i class="far fa-calendar-alt"></i> ${article.date}</span>
+                            <span><i class="far fa-eye"></i> ${(article.views / 1000).toFixed(1)}k views</span>
+                        </div>
+                        <a href="${article.url}" class="read-more">Baca Selengkapnya <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+            `).join('');
+            
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            if (articlesToShow.length >= filteredArticles.length) {
+                loadMoreBtn.style.display = 'none';
+            } else {
+                loadMoreBtn.style.display = 'block';
+            }
+        }
+
+        // Load more
+        document.getElementById('loadMoreBtn')?.addEventListener('click', () => {
+            currentPage++;
+            renderArticles();
+        });
+
+        // Filter
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                currentPage = 1;
+                renderArticles();
+            });
+        });
+
+        // Animasi angka statistik
+        function animateNumbers() {
+            const stats = document.querySelectorAll('.stat-number');
+            stats.forEach(stat => {
+                const target = parseInt(stat.dataset.target);
+                let current = 0;
+                const increment = target / 50;
+                const updateNumber = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current);
+                        requestAnimationFrame(updateNumber);
+                    } else {
+                        stat.textContent = target;
+                    }
+                };
+                updateNumber();
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumbers();
+                    observer.disconnect();
+                }
+            });
+        });
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) observer.observe(heroStats);
+
+        // Dark mode
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        darkModeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkModeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkModeToggle.querySelector('i').classList.remove('fa-moon');
+            darkModeToggle.querySelector('i').classList.add('fa-sun');
+        }
+
+        // Search overlay
+        const searchToggle = document.getElementById('searchToggle');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const closeSearch = document.getElementById('closeSearch');
+        const searchInput = document.getElementById('searchInput');
+
+        searchToggle.addEventListener('click', () => {
+            searchOverlay.classList.add('active');
+            searchInput.focus();
+        });
+
+        closeSearch.addEventListener('click', () => {
+            searchOverlay.classList.remove('active');
+        });
+
+        searchOverlay.addEventListener('click', (e) => {
+            if (e.target === searchOverlay) {
+                searchOverlay.classList.remove('active');
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            const suggestions = document.getElementById('searchSuggestions');
+            if (query.length > 2) {
+                const filtered = articlesData.filter(a => 
+                    a.title.toLowerCase().includes(query) || 
+                    a.category.toLowerCase().includes(query)
+                );
+                suggestions.innerHTML = filtered.slice(0, 5).map(a => 
+                    `<div class="suggestion-item"><i class="fas fa-file-alt"></i> ${a.title}</div>`
+                ).join('');
+                suggestions.style.display = 'block';
+            } else {
+                suggestions.style.display = 'none';
+            }
+        });
+
+        // Scroll indicator
+        const scrollIndicator = document.getElementById('scrollIndicator');
+        scrollIndicator.addEventListener('click', () => {
+            document.getElementById('articles').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Back to top
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Testimonial slider
+        let currentTestimonial = 0;
+        const testimonials = document.querySelectorAll('.testimonial-card');
+        const dots = document.querySelectorAll('.testimonial-dots .dot');
+        
+        function showTestimonial(index) {
+            testimonials.forEach((t, i) => {
+                t.classList.toggle('active', i === index);
+            });
+            dots.forEach((d, i) => {
+                d.classList.toggle('active', i === index);
+            });
+        }
+        
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentTestimonial = index;
+                showTestimonial(currentTestimonial);
+            });
+        });
+        
+        setInterval(() => {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+            showTestimonial(currentTestimonial);
+        }, 5000);
+
+        // Newsletter form
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('subscriberName').value;
+            const email = document.getElementById('subscriberEmail').value;
+            if (email) {
+                const btn = newsletterForm.querySelector('button');
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...';
+                btn.disabled = true;
+                
+                setTimeout(() => {
+                    alert(`Terima kasih ${name || 'Ace'}! ${email} telah terdaftar. Konten eksklusif akan dikirim ke inbox Anda.`);
+                    newsletterForm.reset();
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }, 1500);
+            }
+        });
+
+        // Video play button
+        const playBtn = document.getElementById('playVideoBtn');
+        playBtn.addEventListener('click', () => {
+            alert('Video demo akan diputar. (Fitur premium - membutuhkan koneksi internet)');
+        });
+
+        // Mobile navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Initial render
+        renderArticles();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== "#" && href !== "" && href !== "#home") {
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        // Video fallback
+        const heroVideo = document.getElementById('heroVideo');
+        if (heroVideo) {
+            heroVideo.addEventListener('error', () => {
+                const fallback = document.querySelector('.video-fallback');
+                if (fallback) {
+                    fallback.style.display = 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

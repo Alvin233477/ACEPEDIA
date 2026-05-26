@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="ACEPEDIA - Sejarah Penerbangan Dunia. Timeline lengkap dari mimpi terbang Icarus hingga era jet modern dan eksplorasi antariksa. Referensi definitif evolusi aerospace.">
+    <meta name="keywords" content="sejarah penerbangan, wright brothers, pesawat pertama, perang dunia, concorde, boeing 747, space race, aerospace history">
+    <meta name="author" content="ACEPEDIA">
+    <meta name="theme-color" content="#0a192f">
+    <title>ACEPEDIA - Sejarah Penerbangan | Dari Mimpi hingga Antariksa</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+    <link rel="stylesheet" href="sejarah.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading historical timeline...</p>
+            <div class="loading-progress"><div class="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo"><h1>ACEPEDIA</h1><span class="logo-tagline">Aerospace</span></div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                   <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="manufaktur.html" class="nav-link">Manufaktur</a></li>
+                    <li><a href="sejarah.html" class="nav-link">Sejarah</a></li>
+                    <li><a href="panduan.html" class="nav-link">Panduan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                </ul>
+                <div class="header-actions">
+                    <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+                    <div class="hamburger"><span></span><span></span><span></span></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari peristiwa: Wright Brothers, Perang Dunia, Concorde, Apollo...">
+            <button id="closeSearch"><i class="fas fa-times"></i></button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline id="heroVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-vintage-airplane-flying-over-clouds-32874-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Sejarah<br>Penerbangan Dunia</h1>
+            <p class="hero-subtitle">Dari mimpi terbang Icarus hingga pendaratan di bulan. Timeline lengkap perjalanan manusia menguasai langit dan antariksa.</p>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number" data-target="1903">0</span><span>Tahun Pertama Terbang</span></div>
+                <div class="stat"><span class="stat-number" data-target="120">0+</span><span>Peristiwa Penting</span></div>
+                <div class="stat"><span class="stat-number" data-target="50000">0</span><span>Tahun Evolusi</span></div>
+            </div>
+            <div class="hero-cta">
+                <a href="#timeline" class="btn-primary">Jelajahi Timeline <i class="fas fa-arrow-right"></i></a>
+                <a href="#pioneers" class="btn-outline">Tokoh Penting <i class="fas fa-users"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb"><div class="container"><a href="index.html">Beranda</a><i class="fas fa-chevron-right"></i><span>Sejarah Penerbangan</span></div></div>
+
+    <!-- Timeline Navigation -->
+    <section class="timeline-nav">
+        <div class="container">
+            <div class="nav-cards">
+                <a href="#pre1900" class="nav-card"><span class="year">Pra-1900</span><span>Mimpi Awal</span></a>
+                <a href="#1900-1918" class="nav-card"><span class="year">1900-1918</span><span>Lahirnya Penerbangan</span></a>
+                <a href="#1919-1938" class="nav-card"><span class="year">1919-1938</span><span>Era Keemasan</span></a>
+                <a href="#1939-1945" class="nav-card"><span class="year">1939-1945</span><span>Perang Dunia II</span></a>
+                <a href="#1946-1960" class="nav-card"><span class="year">1946-1960</span><span>Jet & Perang Dingin</span></a>
+                <a href="#1961-1980" class="nav-card"><span class="year">1961-1980</span><span>Era Supersonik</span></a>
+                <a href="#1981-2000" class="nav-card"><span class="year">1981-2000</span><span>Modernisasi</span></a>
+                <a href="#2001-sekarang" class="nav-card"><span class="year">2001-Sekarang</span><span>Abad 21</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PRA-1900 ==================== -->
+    <section id="pre1900" class="era-section">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 1</span>
+                <h2 class="era-title">Pra-1900: Mimpi Manusia untuk Terbang</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry">
+                    <div class="entry-year">~1500 SM</div>
+                    <div class="entry-content">
+                        <h3>Mitos Icarus dan Daedalus</h3>
+                        <p>Dalam mitologi Yunani, Icarus dan ayahnya Daedalus terbang menggunakan sayap buatan dari bulu dan lilin. Icarus terbang terlalu dekat dengan matahari sehingga lilinnya meleleh dan ia jatuh ke laut. Mitos ini menjadi simbol abadi ambisi manusia untuk terbang.</p>
+                        <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&h=250&fit=crop" alt="Icarus illustration" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">852 M</div>
+                    <div class="entry-content">
+                        <h3>Abbas ibn Firnas</h3>
+                        <p>Ilmuwan Muslim asal Andalusia (Spanyol) melakukan percobaan terbang dengan sayap dari bulu dan kayu. Ia melompat dari menara di Cordoba dan terbang beberapa saat sebelum mendarat dengan cedera punggung. Ini dianggap sebagai percobaan penerbangan manusia pertama dalam sejarah.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1490</div>
+                    <div class="entry-content">
+                        <h3>Leonardo da Vinci</h3>
+                        <p>Pelukis dan jenius Renaissance Italia merancang "ornithopter" — mesin terbang dengan sayap yang mengepak seperti burung. Ia juga merancang parasut dan helikopter primitif. Meskipun tidak pernah dibangun pada masanya, sketsa-sketsanya menunjukkan pemahaman aerodinamika yang luar biasa.</p>
+                        <img src="https://images.unsplash.com/photo-1580130676405-9b4c8e1a2611?w=400&h=250&fit=crop" alt="Da Vinci sketch" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1783</div>
+                    <div class="entry-content">
+                        <h3>Balon Udara Panas Montgolfier</h3>
+                        <p>Joseph dan Étienne Montgolfier dari Prancis berhasil menerbangkan balon udara panas pertama yang membawa makhluk hidup (domba, bebek, ayam). Pada November 1783, Pilâtre de Rozier dan Marquis d'Arlandes menjadi manusia pertama yang terbang dengan balon bebas selama 25 menit di atas Paris.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1853</div>
+                    <div class="entry-content">
+                        <h3>Sir George Cayley</h3>
+                        <p>Dikenal sebagai "Bapak Aerodinamika", Cayley membangun glider pertama yang membawa manusia. Ia mengidentifikasi empat gaya penerbangan: lift, weight, thrust, drag — konsep fundamental yang masih digunakan hingga kini.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1891-1896</div>
+                    <div class="entry-content">
+                        <h3>Otto Lilienthal</h3>
+                        <p>Insinyur Jerman ini melakukan lebih dari 2.000 penerbangan dengan glider buatannya. Fotografi udaranya menginspirasi Wright bersaudara. Ia meninggal setelah glider-nya jatuh pada 1896, dengan kata-kata terakhir: "Pengorbanan harus dilakukan."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1900-1918: LAHIRNYA PENERBANGAN ==================== -->
+    <section id="1900-1918" class="era-section alt-bg">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 2</span>
+                <h2 class="era-title">1900-1918: Lahirnya Penerbangan Modern</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry featured">
+                    <div class="entry-year">17 Des 1903</div>
+                    <div class="entry-content">
+                        <h3>✨ Wright Brothers — Penerbangan Bermesin Pertama ✨</h3>
+                        <p>Orville dan Wilbur Wright berhasil menerbangkan pesawat bermesin pertama, <strong>Wright Flyer</strong>, di Kill Devil Hills, North Carolina. Dalam 12 detik, pesawat menempuh jarak 36,5 meter. Ini adalah tonggak sejarah yang mengubah dunia selamanya. Empat penerbangan dilakukan hari itu, yang terpanjang 59 detik sejauh 260 meter.</p>
+                        <div class="fun-fact">💡 Fakta: Wright bersaudara adalah pemilik toko sepeda sebelum menjadi pionir penerbangan!</div>
+                        <img src="https://images.unsplash.com/photo-1555685812-4b943f1cb0eb?w=600&h=300&fit=crop" alt="Wright Flyer" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1909</div>
+                    <div class="entry-content">
+                        <h3>Louis Blériot — Menyeberang Selat Inggris</h3>
+                        <p>Penerbang Prancis ini menjadi orang pertama yang menyeberangi Selat Inggris (37 km) dengan pesawat monoplane Blériot XI. Waktu tempuh: 37 menit. Kemenangan ini membuktikan bahwa pesawat adalah alat transportasi serius, bukan sekadar mainan.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1914-1918</div>
+                    <div class="entry-content">
+                        <h3>Perang Dunia I — Penerbangan Militer</h3>
+                        <p>Perang Dunia I mempercepat perkembangan pesawat. Awalnya pesawat hanya untuk pengintaian, kemudian berkembang menjadi pesawat tempur dan pengebom. Pilot legendaris seperti Manfred von Richthofen ("The Red Baron") menjadi pahlawan. Jerman menggunakan Zeppelin untuk mengebom Inggris. Teknologi seperti interrupter gear (memungkinkan senapan menembak melalui baling-baling) ditemukan.</p>
+                        <div class="stats-mini"><span>⚔️ 50.000+ pilot tewas</span><span>✈️ 200.000+ pesawat diproduksi</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1919-1938: ERA KEEMASAN ==================== -->
+    <section id="1919-1938" class="era-section">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 3</span>
+                <h2 class="era-title">1919-1938: Era Keemasan Penerbangan</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry">
+                    <div class="entry-year">1919</div>
+                    <div class="entry-content">
+                        <h3>Penerbangan Transatlantik Pertama</h3>
+                        <p>Penerbang Inggris John Alcock dan Arthur Brown terbang dari Newfoundland ke Irlandia dengan pesawat Vickers Vimy. Waktu tempuh: 16 jam. Mereka menerima hadiah £10.000 dari Daily Mail.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1927</div>
+                    <div class="entry-content">
+                        <h3>Charles Lindbergh — New York ke Paris</h3>
+                        <p>Lindbergh menjadi orang pertama yang terbang solo non-stop melintasi Atlantik dengan pesawat <strong>Spirit of St. Louis</strong>. Waktu tempuh: 33,5 jam. Ia menjadi selebritas global dan memicu gelombang minat penerbangan di seluruh dunia.</p>
+                        <img src="https://images.unsplash.com/photo-1521093470119-e9e0cafef3dd?w=400&h=250&fit=crop" alt="Lindbergh" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1932</div>
+                    <div class="entry-content">
+                        <h3>Amelia Earhart — Wanita Melintasi Atlantik</h3>
+                        <p>Earhart menjadi wanita pertama yang terbang solo melintasi Atlantik. Ia kemudian menghilang pada 1937 saat mencoba terbang keliling dunia. Misteri hilangnya Earhart masih belum terpecahkan hingga kini.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1936</div>
+                    <div class="entry-content">
+                        <h3>Douglas DC-3</h3>
+                        <p>Pesawat komersial paling sukses dalam sejarah. DC-3 membuat penerbangan komersial menguntungkan dan aman. Lebih dari 16.000 unit diproduksi, dan beberapa masih terbang hingga sekarang!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1939-1945: PERANG DUNIA II ==================== -->
+    <section id="1939-1945" class="era-section alt-bg">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 4</span>
+                <h2 class="era-title">1939-1945: Perang Dunia II — Revolusi Teknologi Udara</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry">
+                    <div class="entry-year">1939</div>
+                    <div class="entry-content">
+                        <h3>Heinkel He 178 — Pesawat Jet Pertama</h3>
+                        <p>Jerman menerbangkan pesawat jet pertama di dunia, Heinkel He 178, dengan mesin turbojet rancangan Hans von Ohain. Ini mengawali era jet yang mengubah penerbangan selamanya.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1940</div>
+                    <div class="entry-content">
+                        <h3>Battle of Britain — Spitfire vs Messerschmitt</h3>
+                        <p>Pertempuran udara terbesar dalam sejarah antara Royal Air Force (Spitfire, Hurricane) melawan Luftwaffe (Messerschmitt Bf 109). Inggris berhasil mempertahankan wilayahnya, menghentikan invasi Nazi.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry featured">
+                    <div class="entry-year">1944</div>
+                    <div class="entry-content">
+                        <h3>Messerschmitt Me 262 — Jet Tempur Operasional Pertama</h3>
+                        <p>Jerman meluncurkan Me 262, pesawat jet tempur pertama yang beroperasi dalam pertempuran. Kecepatannya 870 km/jam, 200 km/jam lebih cepat dari pesawat piston terbaik sekutu. Untungnya bagi sekutu, Jerman terlambat memproduksinya secara massal.</p>
+                        <div class="fun-fact">💡 Fakta: Pesawat jet pertama yang digunakan dalam pertempuran adalah Me 262 pada Juli 1944.</div>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1945</div>
+                    <div class="entry-content">
+                        <h3>Enola Gay & Bom Atom</h3>
+                        <p>Boeing B-29 Superfortress bernama Enola Gay menjatuhkan bom atom di Hiroshima dan Nagasaki, mengakhiri Perang Dunia II. Ini menunjukkan kekuatan destruktif penerbangan strategis.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1946-1960: JET & PERANG DINGIN ==================== -->
+    <section id="1946-1960" class="era-section">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 5</span>
+                <h2 class="era-title">1946-1960: Era Jet & Perang Dingin</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry">
+                    <div class="entry-year">1947</div>
+                    <div class="entry-content">
+                        <h3>Chuck Yeager — Tembus Sound Barrier</h3>
+                        <p>Pilot uji coba AS Chuck Yeager menjadi manusia pertama yang terbang melebihi kecepatan suara (Mach 1) dengan pesawat Bell X-1 yang dinamai "Glamorous Glennis". Kecepatan: Mach 1,06 (1.126 km/jam) di ketinggian 13.000 meter.</p>
+                        <img src="https://images.unsplash.com/photo-1544717305-38b9141d7f1e?w=400&h=250&fit=crop" alt="Bell X-1" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1952</div>
+                    <div class="entry-content">
+                        <h3>de Havilland Comet — Pesawat Jet Komersial Pertama</h3>
+                        <p>Comet memulai layanan jet penumpang reguler pertama di dunia (London-Johannesburg). Namun, beberapa kecelakaan akibat metal fatigue (kelelahan logam) menyebabkan grounding dan desain ulang.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1955</div>
+                    <div class="entry-content">
+                        <h3>Boeing 707 — Era Jet Komersial Massal</h3>
+                        <p>Boeing 707 memulai era jet komersial modern. Dengan kapasitas 180 penumpang dan jangkauan transatlantik, 707 menjadi pesawat jet paling sukses generasi pertama.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1957</div>
+                    <div class="entry-content">
+                        <h3>Sputnik — Awal Perlombaan Antariksa</h3>
+                        <p>Uni Soviet meluncurkan Sputnik 1, satelit buatan pertama yang mengorbit Bumi. Ini memicu "Space Race" antara AS dan Soviet.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1961-1980: ERA SUPERSONIK & ANTARIKSA ==================== -->
+    <section id="1961-1980" class="era-section alt-bg">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 6</span>
+                <h2 class="era-title">1961-1980: Era Supersonik & Eksplorasi Antariksa</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry featured">
+                    <div class="entry-year">1961</div>
+                    <div class="entry-content">
+                        <h3>✨ Yuri Gagarin — Manusia Pertama di Luar Angkasa ✨</h3>
+                        <p>Kosmonot Soviet Yuri Gagarin menjadi manusia pertama yang pergi ke luar angkasa dengan pesawat Vostok 1. Penerbangan orbit tunggal selama 108 menit. Ia berkata: "Bumi itu biru... sungguh indah."</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1969</div>
+                    <div class="entry-content">
+                        <h3>🚀 Apollo 11 — Manusia Mendarat di Bulan 🚀</h3>
+                        <p>Neil Armstrong dan Buzz Aldrin menjadi manusia pertama yang mendarat di Bulan. Kata-kata Armstrong: "That's one small step for man, one giant leap for mankind." Misi ini adalah puncak perlombaan antariksa dan salah satu pencapaian terbesar umat manusia.</p>
+                        <img src="https://images.unsplash.com/photo-1516849841032-87aac1d7b4f8?w=600&h=300&fit=crop" alt="Apollo 11" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1969</div>
+                    <div class="entry-content">
+                        <h3>Boeing 747 — "Raja Langit"</h3>
+                        <p>Boeing 747, pesawat penumpang wide-body pertama, memulai layanan dengan Pan Am. Dengan kapasitas hingga 400 penumpang, 747 mendemokratisasi perjalanan udara jarak jauh. Julukannya: "Queen of the Skies."</p>
+                    </div>
+                </div>
+                <div class="timeline-entry featured">
+                    <div class="entry-year">1976</div>
+                    <div class="entry-content">
+                        <h3>✈️ Concorde — Penerbangan Supersonik Komersial ✈️</h3>
+                        <p>Concorde, hasil kerjasama Inggris-Prancis, memulai layanan supersonik komersial. Kecepatan Mach 2,04 (2.180 km/jam), London-New York hanya 3,5 jam (biasanya 8 jam). Hanya 20 unit dibangun. Concorde pensiun pada 2003.</p>
+                        <div class="fun-fact">💡 Fakta: Concorde terbang lebih cepat dari rotasi Bumi! Penumpang bisa melihat matahari terbit di barat.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1981-2000: MODERNISASI ==================== -->
+    <section id="1981-2000" class="era-section">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 7</span>
+                <h2 class="era-title">1981-2000: Modernisasi & Digitalisasi</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry">
+                    <div class="entry-year">1981</div>
+                    <div class="entry-content">
+                        <h3>Space Shuttle — Pesawat Luar Angkasa Pertama</h3>
+                        <p>Space Shuttle Columbia diluncurkan, menjadi pesawat luar angkasa reusable pertama. Program Shuttle berlangsung hingga 2011 dengan 135 misi.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1988</div>
+                    <div class="entry-content">
+                        <h3>Airbus A320 — Fly-by-Wire Pertama</h3>
+                        <p>A320 adalah pesawat komersial pertama yang menggunakan sistem kontrol digital fly-by-wire (menggantikan mekanikal). Ini meningkatkan keselamatan dan efisiensi. Kini standar industri.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">1995</div>
+                    <div class="entry-content">
+                        <h3>Boeing 777 — Pesawat dengan Mesin Terkuat</h3>
+                        <p>Boeing 777 adalah pesawat twin-engine terbesar pertama yang disertifikasi ETOPS (jarak jauh). Mesin GE90-115B memegang rekor thrust 127.900 lbf.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2001-SEKARANG: ABAD 21 ==================== -->
+    <section id="2001-sekarang" class="era-section alt-bg">
+        <div class="container">
+            <div class="era-header">
+                <span class="era-badge">Era 8</span>
+                <h2 class="era-title">2001-Sekarang: Abad 21 — Inovasi Tanpa Batas</h2>
+                <div class="era-line"></div>
+            </div>
+            <div class="timeline-vertical">
+                <div class="timeline-entry">
+                    <div class="entry-year">2003</div>
+                    <div class="entry-content">
+                        <h3>Concorde Pensiun & SpaceShipOne</h3>
+                        <p>Concorde mengakhiri layanan setelah kecelakaan fatal 2000. Di tahun yang sama, SpaceShipOne menjadi pesawat swasta pertama yang mencapai luar angkasa.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">2007</div>
+                    <div class="entry-content">
+                        <h3>Airbus A380 — Pesawat Penumpang Terbesar</h3>
+                        <p>Double-decker A380 memulai layanan dengan Singapore Airlines. Kapasitas hingga 853 penumpang. Namun produksi dihentikan 2021 karena penurunan permintaan.</p>
+                        <img src="https://images.unsplash.com/photo-1586268116900-0324a7d98788?w=400&h=250&fit=crop" alt="A380" loading="lazy">
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">2011</div>
+                    <div class="entry-content">
+                        <h3>Boeing 787 Dreamliner — Revolusi Material</h3>
+                        <p>Dreamliner adalah pesawat komersial pertama yang 50% strukturnya dari material komposit (serat karbon). Ini membuat pesawat lebih ringan dan hemat bahan bakar.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">2020</div>
+                    <div class="entry-content">
+                        <h3>SpaceX Crew Dragon — Manusia dari Tanah AS Lagi</h3>
+                        <p>Setelah 9 tahun ketergantungan pada Rusia, SpaceX meluncurkan astronot NASA ke ISS menggunakan roket Falcon 9 dan kapsul Crew Dragon. Ini era baru spaceflight komersial.</p>
+                    </div>
+                </div>
+                <div class="timeline-entry">
+                    <div class="entry-year">2023</div>
+                    <div class="entry-content">
+                        <h3>GE9X & Boeing 777X</h3>
+                        <p>GE9X adalah mesin jet terbesar dan terkuat (134.000 lbf) yang pernah dibuat, dirancang untuk Boeing 777X. Ini menunjukkan tren efisiensi dan kapasitas yang terus meningkat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TOKOH PENTING ==================== -->
+    <section id="pioneers" class="pioneers-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-star"></i> Legenda</span>
+                <h2 class="section-title">Tokoh Penting dalam Sejarah Penerbangan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="pioneers-grid">
+                <div class="pioneer-card">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h3>Wright Bersaudara</h3>
+                    <p>Penerbangan bermesin pertama (1903). Mengubah dunia selamanya.</p>
+                </div>
+                <div class="pioneer-card">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h3>Charles Lindbergh</h3>
+                    <p>Solo transatlantik pertama (1927). Memicu minat penerbangan massal.</p>
+                </div>
+                <div class="pioneer-card">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h3>Amelia Earhart</h3>
+                    <p>Wanita penerbang legendaris. Menghilang dalam misi keliling dunia.</p>
+                </div>
+                <div class="pioneer-card">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h3>Chuck Yeager</h3>
+                    <p>Manusia pertama tembus sound barrier (1947).</p>
+                </div>
+                <div class="pioneer-card">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h3>Yuri Gagarin</h3>
+                    <p>Manusia pertama di luar angkasa (1961).</p>
+                </div>
+                <div class="pioneer-card">
+                    <i class="fas fa-user-astronaut"></i>
+                    <h3>Neil Armstrong</h3>
+                    <p>Manusia pertama di Bulan (1969).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATISTIK SEJARAH ==================== -->
+    <section class="history-stats">
+        <div class="container">
+            <div class="stats-wrapper">
+                <div class="stat-card"><span class="stat-number" data-target="120">0</span><span>Tahun Sejak Penerbangan Pertama</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="50000">0</span><span>Jenis Pesawat Pernah Dibuat</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="4.5">0</span><span>Miliar Penumpang Udara (2023)</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="24000">0</span><span>Pesawat Komersial Aktif</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-history"></i>
+                <h3>Langganan History Briefing</h3>
+                <p>Dapatkan rangkuman peristiwa sejarah penerbangan setiap minggu.</p>
+                <form id="newsletterForm">
+                    <input type="email" id="newsEmail" placeholder="Email profesional Anda" required>
+                    <button type="submit">Berlangganan <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><h3 class="footer-logo">ACEPEDIA</h3><p>Platform referensi kedirgantaraan terdepan.</p><div class="social-links"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-github"></i></a></div></div>
+                <div class="footer-section"><h4>Eksplorasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="manufacturers.html">Manufaktur</a></li><li><a href="history.html">Sejarah</a></li><li><a href="guides.html">Panduan</a></li></ul></div>
+                <div class="footer-section"><h4>Sumber Daya</h4><ul><li><a href="#">Timeline</a></li><li><a href="#">Tokoh</a></li><li><a href="#">Kuis</a></li></ul></div>
+                <div class="footer-section"><h4>Kontak</h4><ul class="contact-info"><li><i class="fas fa-envelope"></i> hello@acepedia.com</li><li><i class="fas fa-map-marker-alt"></i> Jakarta Aerospace Hub</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 ACEPEDIA. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // ==================== SEARCH FUNCTION ====================
+        const searchData = [
+            "Wright Brothers", "Wright Flyer", "1903", "Icarus", "Da Vinci", "Montgolfier", "Lilienthal", "Blériot", "Perang Dunia I", "Lindbergh", "Amelia Earhart", "DC-3", "Perang Dunia II", "Spitfire", "Me 262", "Jet pertama", "Yeager", "Sound barrier", "Comet", "Boeing 707", "Sputnik", "Gagarin", "Apollo 11", "Bulan", "Boeing 747", "Concorde", "Supersonik", "Space Shuttle", "A320", "Fly-by-wire", "777", "A380", "Dreamliner", "SpaceX", "Crew Dragon", "GE9X"
+        ];
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const searchToggle = document.getElementById('searchToggle');
+        const closeSearch = document.getElementById('closeSearch');
+
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            if (q.length < 2) { searchResults.style.display = 'none'; return; }
+            const filtered = searchData.filter(item => item.toLowerCase().includes(q));
+            if (filtered.length) {
+                searchResults.innerHTML = filtered.map(item => `<div class="search-result-item">🔍 ${item}</div>`).join('');
+                searchResults.style.display = 'block';
+            } else searchResults.style.display = 'none';
+        });
+        searchToggle.addEventListener('click', () => searchOverlay.classList.add('active'));
+        closeSearch.addEventListener('click', () => searchOverlay.classList.remove('active'));
+        searchOverlay.addEventListener('click', (e) => { if (e.target === searchOverlay) searchOverlay.classList.remove('active'); });
+
+        // ==================== LOADING ====================
+        window.addEventListener('load', () => {
+            const ls = document.getElementById('loadingScreen');
+            let p = 0;
+            const pb = document.querySelector('.progress-bar');
+            const int = setInterval(() => { p += Math.random() * 20; if (p >= 100) { p = 100; clearInterval(int); setTimeout(() => { ls.style.opacity = '0'; setTimeout(() => ls.style.display = 'none', 500); }, 500); } if (pb) pb.style.width = p + '%'; }, 200);
+        });
+
+        // ==================== ANIMASI STATS ====================
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseFloat(stat.dataset.target);
+                let current = 0;
+                const inc = target / 50;
+                const update = () => { current += inc; if (current < target) { stat.textContent = Math.floor(current); requestAnimationFrame(update); } else stat.textContent = target; };
+                update();
+            });
+        }
+        const statsObs = new IntersectionObserver((e) => { if (e[0].isIntersecting) { animateStats(); statsObs.disconnect(); } });
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) statsObs.observe(heroStats);
+
+        // ==================== DARK MODE ====================
+        const darkToggle = document.getElementById('darkModeToggle');
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); localStorage.setItem('darkMode', 'enabled'); }
+            else { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); localStorage.setItem('darkMode', 'disabled'); }
+        });
+        if (localStorage.getItem('darkMode') === 'enabled') { document.body.classList.add('dark-mode'); darkToggle.querySelector('i').classList.remove('fa-moon'); darkToggle.querySelector('i').classList.add('fa-sun'); }
+
+        // ==================== SCROLL INDICATOR ====================
+        document.getElementById('scrollIndicator')?.addEventListener('click', () => document.getElementById('pre1900').scrollIntoView({ behavior: 'smooth' }));
+
+        // ==================== BACK TO TOP ====================
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { if (window.scrollY > 500) backBtn.classList.add('visible'); else backBtn.classList.remove('visible'); });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ==================== HEADER SCROLL ====================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { if (window.scrollY > 100) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+
+        // ==================== MOBILE NAV ====================
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger?.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => { hamburger?.classList.remove('active'); navMenu?.classList.remove('active'); }));
+
+        // ==================== NEWSLETTER ====================
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Terima kasih! History briefing akan dikirim ke ' + document.getElementById('newsEmail').value); e.target.reset(); });
+    </script>
+</body>
+</html>

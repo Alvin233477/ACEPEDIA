@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="ACEPEDIA - Panduan Dasar Penerbangan. Pelajari prinsip aerodinamika, instrumen penerbangan, meteorologi, navigasi, dan prosedur keselamatan. Referensi lengkap untuk pilot pemula dan enthusiast aerospace.">
+    <meta name="keywords" content="panduan penerbangan, dasar aerodinamika, lift drag thrust weight, instrumen pesawat, METAR, navigasi udara, prosedur pilot">
+    <meta name="author" content="ACEPEDIA">
+    <meta name="theme-color" content="#0a192f">
+    <title>ACEPEDIA - Panduan Dasar Penerbangan | Aerospace Reference</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+    <link rel="stylesheet" href="panduan.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading flight guide...</p>
+            <div class="loading-progress"><div class="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo"><h1>ACEPEDIA</h1><span class="logo-tagline">Aerospace</span></div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="manufaktur.html" class="nav-link">Manufaktur</a></li>
+                    <li><a href="sejarah.html" class="nav-link">Sejarah</a></li>
+                    <li><a href="panduan.html" class="nav-link">Panduan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                </ul>
+                <div class="header-actions">
+                    <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+                    <div class="hamburger"><span></span><span></span><span></span></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari topik: aerodinamika, METAR, navigasi, instrumen...">
+            <button id="closeSearch"><i class="fas fa-times"></i></button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline id="heroVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-pilot-adjusting-controls-in-cockpit-32873-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Panduan Dasar<br>Penerbangan</h1>
+            <p class="hero-subtitle">Referensi lengkap untuk memahami prinsip terbang, sistem pesawat, meteorologi penerbangan, dan prosedur keselamatan. Dirancang untuk pilot pemula, enthusiast, dan mahasiswa aerospace.</p>
+            <div class="hero-cta">
+                <a href="#aerodynamics" class="btn-primary">Mulai Belajar <i class="fas fa-arrow-right"></i></a>
+                <a href="#glossary" class="btn-outline">Glosarium <i class="fas fa-book"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb"><div class="container"><a href="index.html">Beranda</a><i class="fas fa-chevron-right"></i><span>Panduan Penerbangan</span></div></div>
+
+    <!-- Table of Contents -->
+    <section class="toc">
+        <div class="container">
+            <div class="toc-card">
+                <h3><i class="fas fa-list-ul"></i> Daftar Isi</h3>
+                <div class="toc-grid">
+                    <a href="#aerodynamics">1. Aerodinamika Dasar</a>
+                    <a href="#forces">2. Empat Gaya Penerbangan</a>
+                    <a href="#flight-controls">3. Sistem Kendali Pesawat</a>
+                    <a href="#instruments">4. Instrumen Penerbangan</a>
+                    <a href="#meteorology">5. Meteorologi Penerbangan</a>
+                    <a href="#navigation">6. Navigasi Dasar</a>
+                    <a href="#phases">7. Fase Penerbangan</a>
+                    <a href="#safety">8. Prosedur Keselamatan</a>
+                    <a href="#communication">9. Komunikasi Radio</a>
+                    <a href="#glossary">10. Glosarium Istilah</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 1. AERODINAMIKA DASAR ==================== -->
+    <section id="aerodynamics" class="guide-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-wind"></i> Chapter 1</span>
+                <h2 class="section-title">Aerodinamika Dasar</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">Ilmu tentang gerakan udara dan interaksinya dengan benda padat (pesawat)</p>
+            </div>
+            <div class="guide-content">
+                <div class="guide-text">
+                    <h3>Apa itu Aerodinamika?</h3>
+                    <p>Aerodinamika adalah cabang dinamika fluida yang mempelajari pergerakan udara dan gaya yang dihasilkan ketika udara berinteraksi dengan permukaan benda. Dalam penerbangan, pemahaman aerodinamika sangat krusial karena menentukan apakah pesawat bisa terbang, seberapa efisien, dan seberapa stabil.</p>
+                    
+                    <h3>Prinsip Bernoulli</h3>
+                    <p>Daniel Bernoulli (1700-1782) menemukan bahwa pada aliran fluida (termasuk udara), peningkatan kecepatan aliran akan diikuti dengan penurunan tekanan. Prinsip ini menjadi fondasi utama gaya angkat (lift) pada sayap pesawat.</p>
+                    <div class="info-box">
+                        <i class="fas fa-lightbulb"></i>
+                        <div><strong>Prinsip Bernoulli:</strong> Tekanan + ½ρv² + ρgh = konstan. Semakin cepat udara mengalir, semakin rendah tekanannya.</div>
+                    </div>
+
+                    <h3>Bentuk Sayap (Airfoil)</h3>
+                    <p>Sayap pesawat dirancang dengan bentuk khusus yang disebut airfoil. Bagian atas sayap lebih melengkung (camber) daripada bagian bawah. Akibatnya, udara yang melewati bagian atas harus menempuh jarak lebih panjang dalam waktu yang sama, sehingga kecepatannya lebih tinggi dan tekanannya lebih rendah. Perbedaan tekanan antara bagian atas dan bawah inilah yang menghasilkan gaya angkat.</p>
+                    
+                    <h3>Angle of Attack (AoA)</h3>
+                    <p>Sudut serang adalah sudut antara chord line sayap dengan arah aliran udara relatif. AoA yang optimal menghasilkan lift maksimum. Namun jika AoA terlalu besar (melebihi critical angle sekitar 15-20 derajat), aliran udara akan terpisah dari permukaan sayap dan terjadi stall (kehilangan angkat).</p>
+                    
+                    <div class="diagram-placeholder">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Diagram Hubungan AoA vs Koefisien Lift (Cl)</p>
+                        <div class="simple-graph">
+                            <div class="graph-line"></div>
+                            <div class="graph-point" style="left:70%"></div>
+                            <span class="graph-label">Stall point (~16°)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. EMPAT GAYA PENERBANGAN ==================== -->
+    <section id="forces" class="guide-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-arrows-alt"></i> Chapter 2</span>
+                <h2 class="section-title">Empat Gaya Penerbangan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="forces-grid">
+                <div class="force-card lift">
+                    <i class="fas fa-arrow-up"></i>
+                    <h3>Lift (Gaya Angkat)</h3>
+                    <p>Gaya ke atas yang dihasilkan oleh sayap. Dihasilkan dari perbedaan tekanan antara permukaan atas dan bawah sayap. Besarnya lift tergantung pada kecepatan, AoA, densitas udara, dan luas sayap.</p>
+                    <div class="formula">L = ½ × ρ × V² × S × Cl</div>
+                    <small>ρ = densitas udara | V = kecepatan | S = luas sayap | Cl = koefisien lift</small>
+                </div>
+                <div class="force-card weight">
+                    <i class="fas fa-arrow-down"></i>
+                    <h3>Weight (Gaya Berat)</h3>
+                    <p>Gaya gravitasi yang menarik pesawat ke bawah. Besarnya = massa pesawat × gravitasi (W = m × g). Pilot harus memastikan lift > weight untuk takeoff dan climb.</p>
+                </div>
+                <div class="force-card thrust">
+                    <i class="fas fa-forward"></i>
+                    <h3>Thrust (Gaya Dorong)</h3>
+                    <p>Gaya ke depan yang dihasilkan oleh mesin (propeller atau jet). Thrust harus lebih besar dari drag agar pesawat bisa bergerak maju dan accelerate.</p>
+                </div>
+                <div class="force-card drag">
+                    <i class="fas fa-backward"></i>
+                    <h3>Drag (Gaya Hambat)</h3>
+                    <p>Gaya yang melawan arah gerak pesawat. Terdiri dari parasite drag (gesekan udara) dan induced drag (dihasilkan dari produksi lift).</p>
+                </div>
+            </div>
+            <div class="balance-text">
+                <p><strong>Keseimbangan:</strong> Untuk terbang level (cruise), Lift = Weight dan Thrust = Drag. Untuk climb, Lift > Weight dan Thrust > Drag. Untuk descent, Lift < Weight.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SISTEM KENDALI PESAWAT ==================== -->
+    <section id="flight-controls" class="guide-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-gamepad"></i> Chapter 3</span>
+                <h2 class="section-title">Sistem Kendali Pesawat</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="controls-grid">
+                <div class="control-card">
+                    <i class="fas fa-arrows-up-down"></i>
+                    <h3>Elevator (Pitch)</h3>
+                    <p>Terletak di ekor horizontal. Mengontrol gerakan naik/turun hidung pesawat (pitch). Pull back = hidung naik (climb), push forward = hidung turun (descent).</p>
+                </div>
+                <div class="control-card">
+                    <i class="fas fa-arrows-left-right"></i>
+                    <h3>Aileron (Roll)</h3>
+                    <p>Terletak di ujung sayap. Bekerja berlawanan (kiri naik, kanan turun) untuk membuat pesawat roll (memiringkan sayap) untuk belok.</p>
+                </div>
+                <div class="control-card">
+                    <i class="fas fa-ship"></i>
+                    <h3>Rudder (Yaw)</h3>
+                    <p>Terletak di ekor vertikal. Mengontrol gerakan kiri/kanan hidung (yaw). Digunakan untuk koordinasi saat belok dan melawan adverse yaw.</p>
+                </div>
+                <div class="control-card">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Flaps & Slats</h3>
+                    <p>High-lift devices di sayap. Memperbesar luas dan camber sayap untuk meningkatkan lift pada kecepatan rendah (takeoff & landing).</p>
+                </div>
+            </div>
+            <div class="yaw-roll-pitch">
+                <h3>Tiga Sumbu Penerbangan</h3>
+                <div class="axes">
+                    <div><span>Pitch (Lateral Axis)</span> — dikontrol oleh elevator</div>
+                    <div><span>Roll (Longitudinal Axis)</span> — dikontrol oleh aileron</div>
+                    <div><span>Yaw (Vertical Axis)</span> — dikontrol oleh rudder</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. INSTRUMEN PENERBANGAN ==================== -->
+    <section id="instruments" class="guide-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-tachometer-alt"></i> Chapter 4</span>
+                <h2 class="section-title">Instrumen Penerbangan (Six Pack)</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="instruments-grid">
+                <div class="instrument-card">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>ASI (Airspeed Indicator)</h3>
+                    <p>Menunjukkan kecepatan pesawat relatif terhadap udara (bukan tanah). Satuan: knot (nautical mile per hour).</p>
+                </div>
+                <div class="instrument-card">
+                    <i class="fas fa-arrow-up"></i>
+                    <h3>Altimeter</h3>
+                    <p>Mengukur ketinggian pesawat di atas permukaan laut (MSL) menggunakan tekanan barometrik.</p>
+                </div>
+                <div class="instrument-card">
+                    <i class="fas fa-compass"></i>
+                    <h3>Attitude Indicator (AI)</h3>
+                    <p>Menunjukkan orientasi pesawat terhadap horizon — pitch dan roll. Instrumen paling penting dalam IMC (bad weather).</p>
+                </div>
+                <div class="instrument-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>VSI (Vertical Speed Indicator)</h3>
+                    <p>Menunjukkan laju climb/descent dalam feet per minute (fpm).</p>
+                </div>
+                <div class="instrument-card">
+                    <i class="fas fa-location-arrow"></i>
+                    <h3>Heading Indicator (HI)</h3>
+                    <p>Menunjukkan arah pesawat (0-359 derajat). Tidak terpengaruh oleh medan magnet seperti kompas.</p>
+                </div>
+                <div class="instrument-card">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Turn Coordinator</h3>
+                    <p>Menunjukkan laju belokan (turn rate) dan kualitas koordinasi belokan (slip/skid).</p>
+                </div>
+            </div>
+            <div class="info-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                <div><strong>Instrument Flying:</strong> Dalam kondisi cuaca buruk (IMC), pilot harus mengandalkan instrumen, bukan sensasi tubuh (vestibular illusion).</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. METEOROLOGI PENERBANGAN ==================== -->
+    <section id="meteorology" class="guide-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-cloud-sun"></i> Chapter 5</span>
+                <h2 class="section-title">Meteorologi Penerbangan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="guide-text">
+                <h3>METAR (Meteorological Aerodrome Report)</h3>
+                <p>Laporan cuaca rutin dari bandara yang berisi informasi: kecepatan & arah angin, jarak pandang, fenomena cuaca, tutupan awan, suhu, tekanan altimeter, dan remark (catatan khusus).</p>
+                <div class="code-block">
+                    <strong>Contoh METAR:</strong> METAR WIII 231030Z 29010KT 8000 FEW018 28/23 Q1010 NOSIG<br>
+                    <em>Artinya: Bandara Soekarno-Hatta, tanggal 23 pukul 10:30 UTC, angin 290° 10 knot, jarak pandang 8000m, awan few 1800ft, suhu 28°C, tekanan 1010 hPa, tidak signifikan.</em>
+                </div>
+
+                <h3>TAF (Terminal Aerodrome Forecast)</h3>
+                <p>Prakiraan cuaca bandara untuk 24-30 jam ke depan. Berisi informasi mirip METAR namun diproyeksikan.</p>
+
+                <h3>Bahasa Cuaca Penting</h3>
+                <ul>
+                    <li><strong>VFR</strong> — Visual Flight Rules: cuaca baik, jarak pandang >5km, awan >1500ft</li>
+                    <li><strong>IFR</strong> — Instrument Flight Rules: cuaca buruk, butuh instrumen</li>
+                    <li><strong>CB</strong> — Cumulonimbus: awan badai, bahaya untuk penerbangan</li>
+                    <li><strong>CAVOK</strong> — Ceiling and Visibility OK: cuaca sempurna</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. NAVIGASI DASAR ==================== -->
+    <section id="navigation" class="guide-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-map-marked-alt"></i> Chapter 6</span>
+                <h2 class="section-title">Navigasi Dasar</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="guide-text">
+                <h3>Peta Penerbangan (Aeronautical Chart)</h3>
+                <p>Peta khusus yang menampilkan jalur penerbangan (airways), navigational aids (VOR, NDB), bandara, zona terlarang, dan informasi topografi.</p>
+
+                <h3>Navigational Aids (NAVAIDs)</h3>
+                <ul>
+                    <li><strong>VOR (VHF Omnidirectional Range)</strong> — Menunjukkan radial (arah dari station) ke pesawat.</li>
+                    <li><strong>NDB (Non-Directional Beacon)</strong> — Memancarkan sinyal ke segala arah, pesawat menggunakan ADF (Automatic Direction Finder) untuk menentukan arah.</li>
+                    <li><strong>DME (Distance Measuring Equipment)</strong> — Mengukur jarak antara pesawat dan station.</li>
+                    <li><strong>GPS (Global Positioning System)</strong> — Navigasi satelit, akurasi tinggi.</li>
+                    <li><strong>ILS (Instrument Landing System)</strong> — Memandu pesawat mendarat hingga keputusan minimum.</li>
+                </ul>
+
+                <h3>Flight Planning</h3>
+                <p>Pilot menghitung: jarak, waktu tempuh, bahan bakar, alternatif bandara, wind correction angle, true heading vs magnetic heading.</p>
+                <div class="formula">True Heading + Variation = Magnetic Heading + Deviation = Compass Heading</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. FASE PENERBANGAN ==================== -->
+    <section id="phases" class="guide-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-chart-simple"></i> Chapter 7</span>
+                <h2 class="section-title">Fase Penerbangan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="phases-timeline">
+                <div class="phase">
+                    <div class="phase-num">1</div>
+                    <div class="phase-content"><h3>Preflight</h3><p>Perencanaan rute, cek cuaca, inspeksi pesawat, pengisian bahan bakar, input flight plan.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">2</div>
+                    <div class="phase-content"><h3>Startup & Taxi</h3><p>Menyalakan mesin, cek instrumen, komunikasi ATC, bergerak ke runway via taxiway.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">3</div>
+                    <div class="phase-content"><h3>Takeoff</h3><p>Thrust penuh, rotation (angkat hidung) di Vr, positive climb, retract roda.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">4</div>
+                    <div class="phase-content"><h3>Climb</h3><p>Naik ke cruising altitude (FL310, 330, 350 dll), atur power & pitch.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">5</div>
+                    <div class="phase-content"><h3>Cruise</h3><p>Terbang level, efisiensi bahan bakar maksimal, monitor instrumen & cuaca.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">6</div>
+                    <div class="phase-content"><h3>Descent</h3><p>Mulai turun dari cruising altitude, atur power idle, gunakan spoiler jika perlu.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">7</div>
+                    <div class="phase-content"><h3>Approach & Landing</h3><p>Ekstensi flaps & roda, ikuti ILS/visual approach, flare (tarik hidung) sebelum touchdown.</p></div>
+                </div>
+                <div class="phase">
+                    <div class="phase-num">8</div>
+                    <div class="phase-content"><h3>Taxi & Shutdown</h3><p>Keluar runway, taxi ke gate, matikan mesin, checklist after landing.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. PROSEDUR KESELAMATAN ==================== -->
+    <section id="safety" class="guide-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-shield-alt"></i> Chapter 8</span>
+                <h2 class="section-title">Prosedur Keselamatan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="safety-grid">
+                <div class="safety-card">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Emergency Descent</h3>
+                    <p>Jika terjadi depressurisasi kabin, pilot harus turun ke ketinggian aman (<10,000 ft) secepatnya untuk mendapatkan oksigen.</p>
+                </div>
+                <div class="safety-card">
+                    <i class="fas fa-fire"></i>
+                    <h3>Engine Fire</h3>
+                    <p>Prosedur: throttle cut off, fire extinguisher, divert ke bandara terdekat.</p>
+                </div>
+                <div class="safety-card">
+                    <i class="fas fa-water"></i>
+                    <h3>Ditching (Water Landing)</h3>
+                    <p>Mendarat di air. Persiapan: evakuasi melalui life raft, aktifkan ELT (Emergency Locator Transmitter).</p>
+                </div>
+                <div class="safety-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Lightning Strike</h3>
+                    <p>Pesawat modern dirancang menghadapi petir, tapi pilot tetap cek sistem setelah tersambar.</p>
+                </div>
+            </div>
+            <div class="safety-checklist">
+                <h3>Checklist Darurat Pilot (Memory Items)</h3>
+                <ul>
+                    <li>✈️ Aviate — Terbang pesawat dulu</li>
+                    <li>✈️ Navigate — Jangan tersesat</li>
+                    <li>✈️ Communicate — Minta bantuan ATC</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. KOMUNIKASI RADIO ==================== -->
+    <section id="communication" class="guide-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-microphone-alt"></i> Chapter 9</span>
+                <h2 class="section-title">Komunikasi Radio (ATC Phraseology)</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="guide-text">
+                <h3>Frasa Standar Komunikasi</h3>
+                <ul>
+                    <li><strong>"Roger"</strong> — pesan diterima</li>
+                    <li><strong>"Wilco"</strong> — akan mematuhi</li>
+                    <li><strong>"Affirm"</strong> — ya / benar</li>
+                    <li><strong>"Negative"</strong> — tidak</li>
+                    <li><strong>"Mayday"</strong> — keadaan bahaya darurat (diulang 3x)</li>
+                    <li><strong>"Pan-Pan"</strong> — keadaan urgent, tapi tidak darurat</li>
+                    <li><strong>"Squawk"</strong> — set transponder ke kode tertentu</li>
+                </ul>
+                <div class="code-block">
+                    <strong>Contoh percakapan:</strong><br>
+                    Pilot: "Jakarta Tower, Garuda 123, request taxi to runway 25L"<br>
+                    ATC: "Garuda 123, Jakarta Tower, taxi to holding point 25L, wind 240/10"<br>
+                    Pilot: "Taxi to 25L, Garuda 123"
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 10. GLOSARIUM ==================== -->
+    <section id="glossary" class="glossary-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-book-open"></i> Chapter 10</span>
+                <h2 class="section-title">Glosarium Istilah Penerbangan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="glossary-grid">
+                <div class="glossary-item"><span class="term">AGL</span><span class="definition">Above Ground Level — ketinggian di atas permukaan tanah.</span></div>
+                <div class="glossary-item"><span class="term">MSL</span><span class="definition">Mean Sea Level — ketinggian di atas permukaan laut rata-rata.</span></div>
+                <div class="glossary-item"><span class="term">IMC</span><span class="definition">Instrument Meteorological Conditions — cuaca buruk yang membutuhkan penerbangan instrumen.</span></div>
+                <div class="glossary-item"><span class="term">VMC</span><span class="definition">Visual Meteorological Conditions — cuaca cukup baik untuk terbang visual.</span></div>
+                <div class="glossary-item"><span class="term">V1</span><span class="definition">Decision Speed — kecepatan takeoff dimana pilot harus melanjutkan takeoff atau abort.</span></div>
+                <div class="glossary-item"><span class="term">V2</span><span class="definition">Takeoff Safety Speed — kecepatan aman untuk climb dengan satu engine mati.</span></div>
+                <div class="glossary-item"><span class="term">Vne</span><span class="definition">Never Exceed Speed — kecepatan maksimum yang tidak boleh dilampaui.</span></div>
+                <div class="glossary-item"><span class="term">Stall</span><span class="definition">Kehilangan gaya angkat karena AoA melebihi critical angle.</span></div>
+                <div class="glossary-item"><span class="term">Flaps</span><span class="definition">Permukaan di sayap yang memperbesar lift pada kecepatan rendah.</span></div>
+                <div class="glossary-item"><span class="term">Spoilers</span><span class="definition">Permukaan di sayap yang mengurangi lift (untuk descent dan setelah landing).</span></div>
+                <div class="glossary-item"><span class="term">Transponder</span><span class="definition">Pemancar sinyal identifikasi pesawat ke radar ATC.</span></div>
+                <div class="glossary-item"><span class="term">ELT</span><span class="definition">Emergency Locator Transmitter — beacon darurat saat crash.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== QUIZ SECTION ==================== -->
+    <section class="quiz-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-puzzle-piece"></i> Test Your Knowledge</span>
+                <h2 class="section-title">Kuis Penerbangan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="quiz-card">
+                <div class="quiz-question" id="quizQuestion">Apa yang terjadi jika Angle of Attack melebihi critical angle?</div>
+                <div class="quiz-options" id="quizOptions">
+                    <button class="quiz-opt" data-correct="false">Pesawat akan accelerate</button>
+                    <button class="quiz-opt" data-correct="true">Stall (kehilangan lift)</button>
+                    <button class="quiz-opt" data-correct="false">Thrust meningkat otomatis</button>
+                    <button class="quiz-opt" data-correct="false">Fuel flow berkurang</button>
+                </div>
+                <div class="quiz-feedback" id="quizFeedback"></div>
+                <button class="btn-secondary" id="nextQuiz">Soal Selanjutnya</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-newspaper"></i>
+                <h3>Langganan Panduan Eksklusif</h3>
+                <p>Dapatkan modul pembelajaran aerospace dan cheat sheet pilot setiap minggu.</p>
+                <form id="newsletterForm">
+                    <input type="email" id="newsEmail" placeholder="Email profesional Anda" required>
+                    <button type="submit">Berlangganan <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><h3 class="footer-logo">ACEPEDIA</h3><p>Platform referensi kedirgantaraan terdepan.</p><div class="social-links"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-github"></i></a></div></div>
+                <div class="footer-section"><h4>Eksplorasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="manufacturers.html">Manufaktur</a></li><li><a href="history.html">Sejarah</a></li><li><a href="guides.html">Panduan</a></li></ul></div>
+                <div class="footer-section"><h4>Sumber Daya</h4><ul><li><a href="#">Glosarium</a></li><li><a href="#">Kuis</a></li><li><a href="#">Cheat Sheet</a></li></ul></div>
+                <div class="footer-section"><h4>Kontak</h4><ul class="contact-info"><li><i class="fas fa-envelope"></i> hello@acepedia.com</li><li><i class="fas fa-map-marker-alt"></i> Jakarta Aerospace Hub</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 ACEPEDIA. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // ==================== QUIZ DATA ====================
+        const quizzes = [
+            { question: "Apa yang terjadi jika Angle of Attack melebihi critical angle?", options: ["Pesawat akan accelerate", "Stall (kehilangan lift)", "Thrust meningkat otomatis", "Fuel flow berkurang"], correct: 1 },
+            { question: "Apa fungsi dari flaps?", options: ["Meningkatkan kecepatan maksimal", "Meningkatkan lift pada kecepatan rendah", "Menghemat bahan bakar", "Mengurangi drag"], correct: 1 },
+            { question: "Instrumen apa yang menunjukkan orientasi pesawat terhadap horizon?", options: ["ASI", "Altimeter", "Attitude Indicator", "VSI"], correct: 2 },
+            { question: "Apa singkatan dari METAR?", options: ["Meteorological Aerodrome Report", "Military Emergency Training", "Medium Altitude Radar", "Maximum Engine Thrust Ratio"], correct: 0 },
+            { question: "Kode darurat 'Mayday' berasal dari bahasa apa?", options: ["Inggris (May Day)", "Prancis (M'aider)", "Jerman (Maidag)", "Italia (Maidai)"], correct: 1 },
+            { question: "Apa yang dimaksud dengan V1?", options: ["Kecepatan rotasi", "Kecepatan takeoff aman", "Decision speed", "Kecepatan maksimal"], correct: 2 }
+        ];
+        let quizIndex = 0;
+        let quizAnswered = false;
+
+        function loadQuiz() {
+            const q = quizzes[quizIndex];
+            document.getElementById('quizQuestion').textContent = q.question;
+            const optsDiv = document.getElementById('quizOptions');
+            optsDiv.innerHTML = q.options.map((opt, idx) => `<button class="quiz-opt" data-correct="${idx === q.correct}">${opt}</button>`).join('');
+            document.getElementById('quizFeedback').innerHTML = '';
+            quizAnswered = false;
+            document.querySelectorAll('.quiz-opt').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    if (quizAnswered) return;
+                    quizAnswered = true;
+                    const isCorrect = btn.dataset.correct === 'true';
+                    const feedback = document.getElementById('quizFeedback');
+                    if (isCorrect) {
+                        feedback.innerHTML = '<span style="color:#10b981;">✅ Jawaban benar! Bagus sekali!</span>';
+                        feedback.style.color = '#10b981';
+                    } else {
+                        feedback.innerHTML = `<span style="color:#ef4444;">❌ Jawaban salah. Jawaban yang benar adalah: ${q.options[q.correct]}</span>`;
+                    }
+                });
+            });
+        }
+
+        document.getElementById('nextQuiz').addEventListener('click', () => {
+            quizIndex = (quizIndex + 1) % quizzes.length;
+            loadQuiz();
+        });
+        loadQuiz();
+
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', () => {
+            const ls = document.getElementById('loadingScreen');
+            let p = 0;
+            const pb = document.querySelector('.progress-bar');
+            const int = setInterval(() => { p += Math.random() * 20; if (p >= 100) { p = 100; clearInterval(int); setTimeout(() => { ls.style.opacity = '0'; setTimeout(() => ls.style.display = 'none', 500); }, 500); } if (pb) pb.style.width = p + '%'; }, 200);
+        });
+
+        // ==================== DARK MODE ====================
+        const darkToggle = document.getElementById('darkModeToggle');
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); localStorage.setItem('darkMode', 'enabled'); }
+            else { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); localStorage.setItem('darkMode', 'disabled'); }
+        });
+        if (localStorage.getItem('darkMode') === 'enabled') { document.body.classList.add('dark-mode'); darkToggle.querySelector('i').classList.remove('fa-moon'); darkToggle.querySelector('i').classList.add('fa-sun'); }
+
+        // ==================== SEARCH ====================
+        const searchToggle = document.getElementById('searchToggle');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const closeSearch = document.getElementById('closeSearch');
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const sections = ['aerodynamics', 'forces', 'flight-controls', 'instruments', 'meteorology', 'navigation', 'phases', 'safety', 'communication', 'glossary'];
+        const sectionNames = { aerodynamics: 'Aerodinamika Dasar', forces: 'Empat Gaya Penerbangan', 'flight-controls': 'Sistem Kendali', instruments: 'Instrumen Penerbangan', meteorology: 'Meteorologi', navigation: 'Navigasi', phases: 'Fase Penerbangan', safety: 'Prosedur Keselamatan', communication: 'Komunikasi Radio', glossary: 'Glosarium' };
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            if (q.length < 2) { searchResults.style.display = 'none'; return; }
+            const filtered = sections.filter(s => sectionNames[s].toLowerCase().includes(q));
+            if (filtered.length) {
+                searchResults.innerHTML = filtered.map(s => `<div class="search-result-item" data-section="${s}"><i class="fas fa-book"></i> ${sectionNames[s]}</div>`).join('');
+                searchResults.style.display = 'block';
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const section = item.dataset.section;
+                        document.getElementById(section).scrollIntoView({ behavior: 'smooth' });
+                        searchOverlay.classList.remove('active');
+                    });
+                });
+            } else searchResults.style.display = 'none';
+        });
+        searchToggle.addEventListener('click', () => searchOverlay.classList.add('active'));
+        closeSearch.addEventListener('click', () => searchOverlay.classList.remove('active'));
+        searchOverlay.addEventListener('click', (e) => { if (e.target === searchOverlay) searchOverlay.classList.remove('active'); });
+
+        // ==================== SCROLL INDICATOR ====================
+        document.getElementById('scrollIndicator')?.addEventListener('click', () => document.getElementById('aerodynamics').scrollIntoView({ behavior: 'smooth' }));
+
+        // ==================== BACK TO TOP ====================
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { if (window.scrollY > 500) backBtn.classList.add('visible'); else backBtn.classList.remove('visible'); });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ==================== HEADER SCROLL ====================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { if (window.scrollY > 100) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+
+        // ==================== MOBILE NAV ====================
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger?.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => { hamburger?.classList.remove('active'); navMenu?.classList.remove('active'); }));
+
+        // ==================== NEWSLETTER ====================
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Terima kasih! Modul panduan akan dikirim ke ' + document.getElementById('newsEmail').value); e.target.reset(); });
+    </script>
+</body>
+</html>

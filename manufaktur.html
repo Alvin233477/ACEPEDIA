@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="ACEPEDIA - Manufaktur Pesawat Dunia. Eksplorasi mendalam tentang permesinan jet, teknologi propulsi, dan produsen aerospace terkemuka global. Dilengkapi spesifikasi teknis, diagram interaktif, dan data real-time.">
+    <meta name="keywords" content="manufaktur pesawat, mesin jet, turbofan, turbojet, boeing, airbus, lockheed martin, rolls-royce, GE aerospace, aerospace engineering">
+    <meta name="author" content="ACEPEDIA">
+    <meta name="theme-color" content="#0a192f">
+    <title>ACEPEDIA - Manufaktur & Teknologi Aerospace | Ultimate Guide</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+    <link rel="stylesheet" href="manufaktur.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading manufacturing data...</p>
+            <div class="loading-progress"><div class="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo"><h1>ACEPEDIA</h1><span class="logo-tagline">Aerospace</span></div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="manufaktur.html" class="nav-link">Manufaktur</a></li>
+                    <li><a href="sejarah.html" class="nav-link">Sejarah</a></li>
+                    <li><a href="panduan.html" class="nav-link">Panduan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                </ul>
+                <div class="header-actions">
+                    <button class="search-toggle" id="searchToggle"><i class="fas fa-search"></i></button>
+                    <div class="hamburger"><span></span><span></span><span></span></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Cari produsen, mesin, teknologi...">
+            <button id="closeSearch"><i class="fas fa-times"></i></button>
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline id="heroVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-engineers-assembling-a-jet-engine-32867-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Manufaktur &<br>Teknologi Pesawat</h1>
+            <p class="hero-subtitle">Menyelami dunia permesinan jet, sistem propulsi, dan inovasi aerospace dari para raksasa industri kedirgantaraan global.</p>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-number" data-target="28">0</span><span>Produsen</span></div>
+                <div class="stat"><span class="stat-number" data-target="156">0</span><span>Mesin Jet</span></div>
+                <div class="stat"><span class="stat-number" data-target="12450">0</span><span>MW Thrust Total</span></div>
+            </div>
+            <div class="hero-cta">
+                <a href="#manufacturers" class="btn-primary">Jelajahi Produsen <i class="fas fa-arrow-right"></i></a>
+                <a href="#engine-comparison" class="btn-outline">Bandingkan Mesin <i class="fas fa-chart-line"></i></a>
+            </div>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb"><div class="container"><a href="index.html">Beranda</a><i class="fas fa-chevron-right"></i><span>Manufaktur & Teknologi</span></div></div>
+
+    <!-- ==================== SECTION: PRODUSEN DENGAN FILTER ==================== -->
+    <section id="manufacturers" class="manufacturers-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-industry"></i> Global Leaders</span>
+                <h2 class="section-title">Produsen Pesawat & Mesin Terkemuka</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">Perusahaan yang membentuk masa depan penerbangan dunia</p>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">Semua</button>
+                <button class="filter-btn" data-filter="usa"><i class="fas fa-flag-usa"></i> Amerika</button>
+                <button class="filter-btn" data-filter="europe"><i class="fas fa-globe-europe"></i> Eropa</button>
+                <button class="filter-btn" data-filter="asia"><i class="fas fa-globe-asia"></i> Asia</button>
+                <button class="filter-btn" data-filter="aircraft"><i class="fas fa-plane"></i> Pesawat</button>
+                <button class="filter-btn" data-filter="engine"><i class="fas fa-microchip"></i> Mesin</button>
+            </div>
+
+            <div class="manufacturers-grid" id="manufacturersGrid"></div>
+            <div class="load-more" id="loadMoreBtn"><button class="btn-secondary">Muat Lebih Banyak <i class="fas fa-sync-alt"></i></button></div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: TABEL PERBANDINGAN MESIN ==================== -->
+    <section id="engine-comparison" class="comparison-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-chart-bar"></i> Technical Specs</span>
+                <h2 class="section-title">Perbandingan Mesin Jet Modern</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">Spesifikasi teknis mesin turbofan terkemuka dunia</p>
+            </div>
+            <div class="table-wrapper">
+                <table class="comparison-table">
+                    <thead>
+                        <tr><th>Parameter</th><th>GE9X (Boeing 777X)</th><th>Rolls-Royce Trent 1000 (B787)</th><th>Pratt & Whitney PW1000G (A320neo)</th><th>CFM LEAP-1 (B737 MAX)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Thrust (lbf)</td><td>110,000 - 134,000</td><td>69,000 - 81,000</td><td>23,000 - 33,000</td><td>27,000 - 32,000</td></tr>
+                        <tr><td>Bypass Ratio</td><td>10:1</td><td>10:1</td><td>12:1</td><td>11:1</td></tr>
+                        <tr><td>Overall Pressure Ratio</td><td>60:1</td><td>50:1</td><td>45:1</td><td>41:1</td></tr>
+                        <tr><td>Fan Diameter</td><td>3.4 m (134 in)</td><td>2.8 m (110 in)</td><td>2.05 m (81 in)</td><td>1.98 m (78 in)</td></tr>
+                        <tr><td>Komposisi Material</td><td>Komposit serat karbon</td><td>Blisk titanium</td><td>Geared Turbofan</td><td>Blades seramik</td></tr>
+                        <tr><td>Aplikasi</td><td>Boeing 777X</td><td>Boeing 787</td><td>A320neo, E-Jets E2</td><td>B737 MAX, A320neo</td></tr>
+                        <tr><td>Efisiensi BBM</td><td>⭐⭐⭐⭐⭐ (10% hemat)</td><td>⭐⭐⭐⭐⭐</td><td>⭐⭐⭐⭐⭐ (16% hemat)</td><td>⭐⭐⭐⭐⭐ (15% hemat)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: KOMPONEN MESIN JET (INTERAKTIF) ==================== -->
+    <section class="engine-components">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-cogs"></i> Anatomy of Power</span>
+                <h2 class="section-title">Komponen Mesin Jet</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">Klik pada komponen untuk melihat penjelasan detail</p>
+            </div>
+            <div class="components-diagram">
+                <div class="component-row">
+                    <div class="component fan" data-component="fan">
+                        <i class="fas fa-fan"></i>
+                        <span>Fan</span>
+                        <div class="tooltip">Kipas besar di depan menarik udara, 80% thrust dihasilkan dari bypass air.</div>
+                    </div>
+                    <div class="component compressor" data-component="compressor">
+                        <i class="fas fa-layer-group"></i>
+                        <span>Kompresor</span>
+                        <div class="tooltip">Memampatkan udara hingga tekanan 40-60x lipat sebelum masuk ruang bakar.</div>
+                    </div>
+                    <div class="component combustor" data-component="combustor">
+                        <i class="fas fa-fire"></i>
+                        <span>Ruang Bakar</span>
+                        <div class="tooltip">Bahan bakar disemprotkan dan dibakar, suhu mencapai 1700°C.</div>
+                    </div>
+                    <div class="component turbine" data-component="turbine">
+                        <i class="fas fa-cogs"></i>
+                        <span>Turbin</span>
+                        <div class="tooltip">Gas panas memutar turbin yang menggerakkan kompresor dan fan.</div>
+                    </div>
+                    <div class="component nozzle" data-component="nozzle">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Nosel</span>
+                        <div class="tooltip">Gas buang dipercepat untuk menghasilkan thrust dorongan.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="component-description" id="componentDescription">
+                <p><strong>Fan</strong> — Kipas besar yang menarik udara masuk. Pada turbofan modern, fan menghasilkan sekitar 80% total thrust.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: JENIS MESIN JET ==================== -->
+    <section class="engine-types-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-charging-station"></i> Propulsion Systems</span>
+                <h2 class="section-title">Jenis-Jenis Mesin Jet</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="engine-types-grid">
+                <div class="engine-type-card">
+                    <div class="engine-icon"><i class="fas fa-fan"></i></div>
+                    <h3>Turbofan</h3>
+                    <p><strong>Bypass Ratio:</strong> 5:1 - 12:1</p>
+                    <p><strong>Thrust:</strong> 20,000 - 134,000 lbf</p>
+                    <p><strong>Efisiensi:</strong> ★★★★★</p>
+                    <p class="engine-desc">Mesin paling umum pada pesawat komersial modern. Kipas besar menghasilkan dorongan tambahan dan efisiensi bahan bakar tinggi.</p>
+                    <span class="engine-example">Contoh: GE90, Trent 1000, PW1000G</span>
+                </div>
+                <div class="engine-type-card">
+                    <div class="engine-icon"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3>Turbojet</h3>
+                    <p><strong>Bypass Ratio:</strong> 0:1</p>
+                    <p><strong>Thrust:</strong> 5,000 - 50,000 lbf</p>
+                    <p><strong>Efisiensi:</strong> ★★☆☆☆</p>
+                    <p class="engine-desc">Generasi awal mesin jet, sederhana namun bising dan boros bahan bakar. Digunakan pada pesawat tempur era 1950-60an.</p>
+                    <span class="engine-example">Contoh: J57, Olympus 593 (Concorde)</span>
+                </div>
+                <div class="engine-type-card">
+                    <div class="engine-icon"><i class="fas fa-compress"></i></div>
+                    <h3>Turboprop</h3>
+                    <p><strong>Kecepatan:</strong> Mach 0.4 - 0.7</p>
+                    <p><strong>Efisiensi:</strong> ★★★★☆</p>
+                    <p><strong>Jarak:</strong> Pendek - Menengah</p>
+                    <p class="engine-desc">Menggabungkan turbin gas dengan baling-baling. Efisien untuk penerbangan jarak pendek dan kecepatan rendah.</p>
+                    <span class="engine-example">Contoh: PT6A, TP400-D6 (A400M)</span>
+                </div>
+                <div class="engine-type-card">
+                    <div class="engine-icon"><i class="fas fa-rocket"></i></div>
+                    <h3>Ramjet / Scramjet</h3>
+                    <p><strong>Kecepatan:</strong> Mach 3 - Mach 15</p>
+                    <p><strong>Komponen:</strong> Tanpa bagian bergerak</p>
+                    <p><strong>Aplikasi:</strong> Rudal, eksperimental</p>
+                    <p class="engine-desc">Mesin tanpa bagian bergerak, bekerja pada kecepatan hipersonik. Tidak bisa start dari diam.</p>
+                    <span class="engine-example">Contoh: X-43A, BrahMos</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: TEKNOLOGI MASA DEPAN ==================== -->
+    <section class="future-tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-microchip"></i> Next Generation</span>
+                <h2 class="section-title">Teknologi Aerospace Masa Depan</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="future-grid">
+                <div class="future-card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Hybrid-Electric Propulsion</h3>
+                    <p>Menggabungkan turbin gas dengan motor listrik. Target: mengurangi emisi hingga 30% pada 2030.</p>
+                    <div class="progress"><div class="progress-fill" style="width:65%"></div><span>R&D Stage</span></div>
+                </div>
+                <div class="future-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>SAF (Sustainable Aviation Fuel)</h3>
+                    <p>Bahan bakar dari limbah nabati dan sintetis. Dapat mengurangi emisi hingga 80%.</p>
+                    <div class="progress"><div class="progress-fill" style="width:40%"></div><span>Commercial Trial</span></div>
+                </div>
+                <div class="future-card">
+                    <i class="fas fa-atom"></i>
+                    <h3>Material Komposit Canggih</h3>
+                    <p>Serat karbon dan graphene membuat pesawat lebih ringan 20%, hemat bahan bakar.</p>
+                    <div class="progress"><div class="progress-fill" style="width:80%"></div><span>In Production</span></div>
+                </div>
+                <div class="future-card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>AI-Powered Flight Control</h3>
+                    <p>Sistem fly-by-wire dengan kecerdasan buatan untuk optimalisasi rute & efisiensi.</p>
+                    <div class="progress"><div class="progress-fill" style="width:55%"></div><span>Testing Phase</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: TIMELINE SEJARAH MESIN ==================== -->
+    <section class="timeline-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-history"></i> Evolution</span>
+                <h2 class="section-title">Sejarah Perkembangan Mesin Jet</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-year">1937</div>
+                    <div class="timeline-content"><h3>Mesin Jet Pertama</h3><p>Frank Whittle (Inggris) dan Hans von Ohain (Jerman) secara independen mengembangkan turbojet pertama.</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1944</div>
+                    <div class="timeline-content"><h3>Messerschmitt Me 262</h3><p>Pesawat tempur jet pertama yang beroperasi dalam pertempuran.</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1952</div>
+                    <div class="timeline-content"><h3>de Havilland Comet</h3><p>Pesawat jet komersial pertama di dunia.</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1969</div>
+                    <div class="timeline-content"><h3>Boeing 747 & High-bypass Turbofan</h3><p>Era baru efisiensi bahan bakar dengan mesin turbofan rasio bypass tinggi.</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1995</div>
+                    <div class="timeline-content"><h3>GE90-115B</h3><p>Mesin jet terkuat di dunia (127,900 lbf) untuk Boeing 777.</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2016</div>
+                    <div class="timeline-content"><h3>Geared Turbofan (PW1000G)</h3><p>Revolusi efisiensi dengan gearbox antara fan dan turbin.</p></div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">2023</div>
+                    <div class="timeline-content"><h3>GE9X</h3><p>Mesin terbesar & terkuat (134,000 lbf) untuk Boeing 777X.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: GLOSARIUM ==================== -->
+    <section class="glossary">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge"><i class="fas fa-book"></i> Terminology</span>
+                <h2 class="section-title">Glosarium Istilah Teknis</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="glossary-grid">
+                <div class="glossary-item"><span class="term">Bypass Ratio</span><span class="definition">Perbandingan udara yang melewati fan vs masuk ke ruang bakar. Semakin tinggi, semakin efisien.</span></div>
+                <div class="glossary-item"><span class="term">Thrust-to-Weight Ratio</span><span class="definition">Rasio dorongan terhadap berat mesin. Tinggi = performa lebih baik.</span></div>
+                <div class="glossary-item"><span class="term">N1 / N2</span><span class="definition">Kecepatan putaran fan (N1) dan kompresor tekanan tinggi (N2) dalam persen.</span></div>
+                <div class="glossary-item"><span class="term">EPR (Engine Pressure Ratio)</span><span class="definition">Rasio tekanan exhaust terhadap inlet. Indikator thrust yang dihasilkan.</span></div>
+                <div class="glossary-item"><span class="term">Turbofan</span><span class="definition">Mesin jet dengan kipas besar di depan, paling umum di pesawat komersial.</span></div>
+                <div class="glossary-item"><span class="term">Scramjet</span><span class="definition">Ramjet supersonik, tanpa bagian bergerak, untuk kecepatan Mach 5+.</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: STATISTIK INDUSTRI ==================== -->
+    <section class="industry-stats">
+        <div class="container">
+            <div class="stats-wrapper">
+                <div class="stat-card"><span class="stat-number" data-target="28000">0</span><span>Pesawat Komersial Aktif</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="1250">0</span><span>Miliar USD Market Value</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="4.8">0</span><span>Juta Unit Mesin Terjual</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="1200">0</span><span>Perusahaan Dirgantara</span></div>
+                <div class="stat-card"><span class="stat-number" data-target="45000">0</span><span>MW Total Thrust Global</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SECTION: NEWSLETTER ==================== -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-newspaper"></i>
+                <h3>Langganan Newsletter</h3>
+                <p>Dapatkan update terbaru tentang teknologi aerospace, review mesin jet, dan analisis industri.</p>
+                <form id="newsletterForm">
+                    <input type="email" id="newsEmail" placeholder="Email profesional Anda" required>
+                    <button type="submit">Berlangganan <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section"><h3 class="footer-logo">ACEPEDIA</h3><p>Platform referensi kedirgantaraan terdepan.</p><div class="social-links"><a href="#"><i class="fab fa-linkedin-in"></i></a><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div></div>
+                <div class="footer-section"><h4>Eksplorasi</h4><ul><li><a href="index.html">Beranda</a></li><li><a href="manufacturers.html">Manufaktur</a></li><li><a href="history.html">Sejarah</a></li><li><a href="guides.html">Panduan</a></li></ul></div>
+                <div class="footer-section"><h4>Sumber Daya</h4><ul><li><a href="#">Glosarium</a></li><li><a href="#">Whitepapers</a></li><li><a href="#">Webinar</a></li><li><a href="#">Karir</a></li></ul></div>
+                <div class="footer-section"><h4>Kontak</h4><ul class="contact-info"><li><i class="fas fa-envelope"></i> hello@acepedia.com</li><li><i class="fas fa-map-marker-alt"></i> Jakarta Aerospace Hub</li></ul></div>
+            </div>
+            <div class="footer-bottom"><p>&copy; 2026 ACEPEDIA. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Modal Popup untuk Detail Produsen -->
+    <div class="modal" id="manufacturerModal">
+        <div class="modal-content"><span class="modal-close">&times;</span><div id="modalBody"></div></div>
+    </div>
+
+    <script>
+        // ==================== DATA PRODUSEN LENGKAP ====================
+        const manufacturers = [
+            { name: "Boeing", founded: 1916, country: "USA", region: "usa", type: "aircraft", specialty: "Pesawat Komersial & Militer", iconic: "737, 747, 777, 787, F/A-18", desc: "Raksasa dirgantara asal AS dengan portofolio lengkap. Memproduksi lebih dari 10.000 pesawat komersial.", image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=600&h=400&fit=crop", detail: "Boeing adalah perusahaan aerospace terbesar di dunia. Didirikan oleh William Boeing di Seattle. Memiliki pabrik di Everett, Washington (pabrik terbesar di dunia)." },
+            { name: "Airbus", founded: 1970, country: "Prancis/Jerman", region: "europe", type: "aircraft", specialty: "Pesawat Komersial", iconic: "A320, A330, A350, A380", desc: "Pesaing utama Boeing, terkenal dengan inovasi fly-by-wire pertama di pesawat komersial.", image: "https://images.unsplash.com/photo-1624727828483-a1e03d6c6c8f?w=600&h=400&fit=crop", detail: "Airbus adalah konsorsium Eropa yang berkantor pusat di Toulouse, Prancis. Memproduksi A380, pesawat penumpang terbesar di dunia." },
+            { name: "Lockheed Martin", founded: 1912, country: "USA", region: "usa", type: "aircraft", specialty: "Pesawat Militer & Dirgantara", iconic: "F-22, F-35, SR-71, C-130", desc: "Kontraktor pertahanan terbesar dunia, memproduksi pesawat tempur siluman generasi kelima.", image: "https://images.unsplash.com/photo-1544717305-38b9141d7f1e?w=600&h=400&fit=crop", detail: "Lockheed Martin dikenal dengan Skunk Works-nya, divisi rahasia yang mengembangkan SR-71 Blackbird dan F-117 Nighthawk." },
+            { name: "Northrop Grumman", founded: 1939, country: "USA", region: "usa", type: "aircraft", specialty: "Pesawat Siluman", iconic: "B-2 Spirit, B-21 Raider, Global Hawk", desc: "Spesialis pesawat pengebom siluman dan sistem pertahanan canggih.", image: "https://images.unsplash.com/photo-1581091012185-c9a7e2b422d5?w=600&h=400&fit=crop", detail: "Northrop Grumman mengembangkan B-2 Spirit, pesawat pengebom siluman pertama di dunia dengan harga $2 miliar per unit." },
+            { name: "Rolls-Royce", founded: 1904, country: "Inggris", region: "europe", type: "engine", specialty: "Mesin Pesawat", iconic: "Trent Series, Pearl, BR700", desc: "Produsen mesin jet terkemuka dengan teknologi turbofan efisiensi tinggi.", image: "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?w=600&h=400&fit=crop", detail: "Rolls-Royce memproduksi mesin untuk Airbus A330, A340, A350, A380, dan Boeing 787 Dreamliner." },
+            { name: "GE Aerospace", founded: 1917, country: "USA", region: "usa", type: "engine", specialty: "Mesin & Avionik", iconic: "GE90, GEnx, GE9X, CF6", desc: "Divisi aerospace General Electric, pembuat mesin jet terkuat di dunia GE9X.", image: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=600&h=400&fit=crop", detail: "GE Aerospace adalah produsen mesin jet terbesar di dunia. GE9X adalah mesin jet terbesar dan terkuat yang pernah dibuat." },
+            { name: "Pratt & Whitney", founded: 1925, country: "USA", region: "usa", type: "engine", specialty: "Mesin Jet", iconic: "F119 (F-22), F135 (F-35), PW1000G", desc: "Produsen mesin F-22 Raptor dan teknologi geared turbofan revolusioner.", image: "https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?w=600&h=400&fit=crop", detail: "Pratt & Whitney mengembangkan geared turbofan (PW1000G) yang mengurangi konsumsi bahan bakar hingga 16%." },
+            { name: "Embraer", founded: 1969, country: "Brazil", region: "americas", type: "aircraft", specialty: "Regional Jet", iconic: "E-Jet E2, Praetor, KC-390", desc: "Produsen pesawat regional terbesar ketiga di dunia.", image: "https://images.unsplash.com/photo-1596815073064-5cbcb01a4f74?w=600&h=400&fit=crop", detail: "Embraer adalah perusahaan aerospace terbesar ketiga di dunia setelah Boeing dan Airbus, fokus pada pesawat regional." },
+            { name: "CFM International", founded: 1974, country: "USA/Prancis", region: "europe", type: "engine", specialty: "Mesin CFM56 & LEAP", iconic: "CFM56, LEAP-1A, LEAP-1B", desc: "Joint venture GE (USA) dan Safran (Prancis), produsen mesin terlaris di dunia.", image: "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?w=600&h=400&fit=crop", detail: "CFM International telah memproduksi lebih dari 30.000 mesin CFM56, mesin jet terlaris sepanjang masa." },
+            { name: "Safran", founded: 1905, country: "Prancis", region: "europe", type: "engine", specialty: "Mesin & Peralatan", iconic: "LEAP, Silvercrest, Landing Gear", desc: "Perusahaan aerospace Prancis, mitra GE di CFM International.", image: "https://images.unsplash.com/photo-1557426272-fc759fdf7a8d?w=600&h=400&fit=crop", detail: "Safran adalah perusahaan aerospace terbesar kedua di Eropa setelah Airbus." },
+            { name: "Bombardier", founded: 1942, country: "Kanada", region: "americas", type: "aircraft", specialty: "Business Jet & Regional", iconic: "Global 7500, CRJ Series", desc: "Produsen jet bisnis dan pesawat regional asal Kanada.", image: "https://images.unsplash.com/photo-1544717305-38b9141d7f1e?w=600&h=400&fit=crop", detail: "Bombardier dikenal dengan Global 7500, jet bisnis dengan jangkauan terpanjang di dunia." },
+            { name: "Mitsubishi Heavy Industries", founded: 1884, country: "Jepang", region: "asia", type: "aircraft", specialty: "Pesawat & Mesin", iconic: "Mitsubishi Regional Jet, F-2, H-IIA", desc: "Konglomerat Jepang yang memproduksi pesawat regional SpaceJet.", image: "https://images.unsplash.com/photo-1544717305-38b9141d7f1e?w=600&h=400&fit=crop", detail: "Mitsubishi adalah salah satu dari sedikit perusahaan yang memproduksi pesawat jet komersial di Asia." }
+        ];
+
+        let currentPage = 1;
+        let currentFilter = "all";
+        const itemsPerPage = 8;
+
+        // Render produsen dengan filter & pagination
+        function renderManufacturers() {
+            let filtered = currentFilter === "all" ? manufacturers : manufacturers.filter(m => m.region === currentFilter || m.type === currentFilter);
+            const start = (currentPage - 1) * itemsPerPage;
+            const toShow = filtered.slice(0, currentPage * itemsPerPage);
+            const grid = document.getElementById('manufacturersGrid');
+            grid.innerHTML = toShow.map(m => `
+                <div class="manufacturer-card" data-region="${m.region}" data-type="${m.type}">
+                    <div class="card-img"><img src="${m.image}" alt="${m.name}" loading="lazy"></div>
+                    <div class="card-info">
+                        <h3>${m.name}</h3>
+                        <div class="card-details"><span><i class="fas fa-calendar-alt"></i> ${m.founded}</span><span><i class="fas fa-globe"></i> ${m.country}</span></div>
+                        <p class="specialty"><i class="fas fa-microchip"></i> ${m.specialty}</p>
+                        <p class="iconic"><i class="fas fa-plane"></i> ${m.iconic}</p>
+                        <p class="desc">${m.desc}</p>
+                        <button class="detail-btn" data-name="${m.name}" data-detail="${m.detail}" data-founded="${m.founded}" data-country="${m.country}" data-specialty="${m.specialty}">Pelajari Teknologi <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            `).join('');
+            document.querySelectorAll('.detail-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const name = btn.dataset.name;
+                    const detail = btn.dataset.detail;
+                    const founded = btn.dataset.founded;
+                    const country = btn.dataset.country;
+                    const specialty = btn.dataset.specialty;
+                    document.getElementById('modalBody').innerHTML = `<h2>${name}</h2><p><strong>Didirikan:</strong> ${founded}</p><p><strong>Negara:</strong> ${country}</p><p><strong>Spesialisasi:</strong> ${specialty}</p><p>${detail}</p><p>Sumber: ACEPEDIA Research</p>`;
+                    document.getElementById('manufacturerModal').style.display = 'flex';
+                });
+            });
+            const loadMore = document.getElementById('loadMoreBtn');
+            if (toShow.length >= filtered.length) loadMore.style.display = 'none';
+            else loadMore.style.display = 'block';
+        }
+
+        // Filter event
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                currentPage = 1;
+                renderManufacturers();
+            });
+        });
+        document.getElementById('loadMoreBtn').addEventListener('click', () => { currentPage++; renderManufacturers(); });
+
+        // ==================== KOMPONEN INTERAKTIF ====================
+        const components = document.querySelectorAll('.component');
+        const compDesc = document.getElementById('componentDescription');
+        const compData = {
+            fan: "<strong>Fan (Kipas)</strong> — Kipas besar di depan menarik udara. 80% thrust dihasilkan dari bypass air yang melewati fan. Diameter fan GE9X mencapai 3.4 meter!",
+            compressor: "<strong>Kompresor</strong> — Memampatkan udara hingga tekanan 40-60x lipat sebelum masuk ruang bakar. Suhu udara naik hingga 600°C karena kompresi.",
+            combustor: "<strong>Ruang Bakar (Combustor)</strong> — Bahan bakar (kerosene jet) disemprotkan dan dibakar. Suhu mencapai 1700°C. Bahan bakar disuplai oleh nozzle injektor.",
+            turbine: "<strong>Turbin</strong> — Gas panas memutar turbin yang menggerakkan kompresor dan fan. Turbin bekerja pada suhu ekstrem dan terbuat dari superalloy.",
+            nozzle: "<strong>Nosel (Exhaust Nozzle)</strong> — Gas buang dipercepat untuk menghasilkan thrust dorongan. Bentuk nosel menentukan kecepatan exhaust."
+        };
+        components.forEach(comp => {
+            comp.addEventListener('click', () => {
+                const type = comp.dataset.component;
+                compDesc.innerHTML = `<p>${compData[type]}</p>`;
+            });
+        });
+
+        // ==================== ANIMASI STATISTIK ====================
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseFloat(stat.dataset.target);
+                let current = 0;
+                const inc = target / 50;
+                const update = () => { current += inc; if (current < target) { stat.textContent = Math.floor(current); requestAnimationFrame(update); } else stat.textContent = target; };
+                update();
+            });
+        }
+        const statsObs = new IntersectionObserver((e) => { if (e[0].isIntersecting) { animateStats(); statsObs.disconnect(); } });
+        statsObs.observe(document.querySelector('.industry-stats'));
+
+        // ==================== SEARCH REAL-TIME ====================
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.toLowerCase();
+            if (q.length < 2) { searchResults.style.display = 'none'; return; }
+            const filtered = manufacturers.filter(m => m.name.toLowerCase().includes(q) || m.specialty.toLowerCase().includes(q));
+            if (filtered.length) {
+                searchResults.innerHTML = filtered.map(m => `<div class="search-result-item" data-name="${m.name}"><i class="fas fa-building"></i> ${m.name} - ${m.specialty}</div>`).join('');
+                searchResults.style.display = 'block';
+                document.querySelectorAll('.search-result-item').forEach(item => {
+                    item.addEventListener('click', () => {
+                        const name = item.dataset.name;
+                        const found = manufacturers.find(m => m.name === name);
+                        if (found) {
+                            document.getElementById('modalBody').innerHTML = `<h2>${found.name}</h2><p><strong>Didirikan:</strong> ${found.founded}</p><p><strong>Negara:</strong> ${found.country}</p><p><strong>Spesialisasi:</strong> ${found.specialty}</p><p>${found.detail}</p>`;
+                            document.getElementById('manufacturerModal').style.display = 'flex';
+                            searchOverlay.classList.remove('active');
+                        }
+                    });
+                });
+            } else searchResults.style.display = 'none';
+        });
+
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', () => {
+            const ls = document.getElementById('loadingScreen');
+            let p = 0;
+            const pb = document.querySelector('.progress-bar');
+            const int = setInterval(() => { p += Math.random() * 20; if (p >= 100) { p = 100; clearInterval(int); setTimeout(() => { ls.style.opacity = '0'; setTimeout(() => ls.style.display = 'none', 500); }, 500); } if (pb) pb.style.width = p + '%'; }, 200);
+            renderManufacturers();
+        });
+
+        // ==================== DARK MODE ====================
+        const darkToggle = document.getElementById('darkModeToggle');
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) { icon.classList.remove('fa-moon'); icon.classList.add('fa-sun'); localStorage.setItem('darkMode', 'enabled'); }
+            else { icon.classList.remove('fa-sun'); icon.classList.add('fa-moon'); localStorage.setItem('darkMode', 'disabled'); }
+        });
+        if (localStorage.getItem('darkMode') === 'enabled') { document.body.classList.add('dark-mode'); darkToggle.querySelector('i').classList.remove('fa-moon'); darkToggle.querySelector('i').classList.add('fa-sun'); }
+
+        // ==================== SEARCH OVERLAY ====================
+        const searchToggle = document.getElementById('searchToggle');
+        const searchOverlay = document.getElementById('searchOverlay');
+        const closeSearch = document.getElementById('closeSearch');
+        searchToggle.addEventListener('click', () => searchOverlay.classList.add('active'));
+        closeSearch.addEventListener('click', () => searchOverlay.classList.remove('active'));
+        searchOverlay.addEventListener('click', (e) => { if (e.target === searchOverlay) searchOverlay.classList.remove('active'); });
+
+        // ==================== SCROLL INDICATOR ====================
+        document.getElementById('scrollIndicator')?.addEventListener('click', () => document.getElementById('manufacturers').scrollIntoView({ behavior: 'smooth' }));
+
+        // ==================== BACK TO TOP ====================
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => { if (window.scrollY > 500) backBtn.classList.add('visible'); else backBtn.classList.remove('visible'); });
+        backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // ==================== HEADER SCROLL ====================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => { if (window.scrollY > 100) header.classList.add('scrolled'); else header.classList.remove('scrolled'); });
+
+        // ==================== MOBILE NAV ====================
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger?.addEventListener('click', () => { hamburger.classList.toggle('active'); navMenu.classList.toggle('active'); });
+        document.querySelectorAll('.nav-link').forEach(l => l.addEventListener('click', () => { hamburger?.classList.remove('active'); navMenu?.classList.remove('active'); }));
+
+        // ==================== MODAL CLOSE ====================
+        const modal = document.getElementById('manufacturerModal');
+        const modalClose = document.querySelector('.modal-close');
+        modalClose.addEventListener('click', () => modal.style.display = 'none');
+        window.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+
+        // ==================== NEWSLETTER ====================
+        document.getElementById('newsletterForm')?.addEventListener('submit', (e) => { e.preventDefault(); alert('Terima kasih berlangganan! Email akan dikirim ke ' + document.getElementById('newsEmail').value); e.target.reset(); });
+    </script>
+</body>
+</html>

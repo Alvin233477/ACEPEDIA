@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="ACEPEDIA - Tentang Kami. Platform referensi kedirgantaraan terdepan di Indonesia. Misi, visi, dan tim di balik portal aerospace engineering terpercaya.">
+    <meta name="keywords" content="tentang acepedia, aerospace engineering indonesia, platform kedirgantaraan, tim acepedia">
+    <meta name="author" content="ACEPEDIA">
+    <meta name="theme-color" content="#0a192f">
+    <title>ACEPEDIA - Tentang Kami | Aerospace Engineering Platform</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✈️</text></svg>">
+    <link rel="stylesheet" href="tentang.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Loading about us...</p>
+            <div class="loading-progress"><div class="progress-bar"></div></div>
+        </div>
+    </div>
+
+    <!-- Dark Mode Toggle -->
+    <button class="dark-mode-toggle" id="darkModeToggle"><i class="fas fa-moon"></i></button>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="logo"><h1>ACEPEDIA</h1><span class="logo-tagline">Aerospace</span></div>
+            <nav class="navbar">
+                <ul class="nav-menu">
+                   <li><a href="#home" class="nav-link active">Beranda</a></li>
+                    <li><a href="manufaktur.html" class="nav-link">Manufaktur</a></li>
+                    <li><a href="sejarah.html" class="nav-link">Sejarah</a></li>
+                    <li><a href="panduan.html" class="nav-link">Panduan</a></li>
+                    <li><a href="tentang.html" class="nav-link">Tentang</a></li>
+                </ul>
+                <div class="header-actions">
+                    <div class="hamburger"><span></span><span></span><span></span></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="video-background">
+            <video autoplay muted loop playsinline id="heroVideo">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-aerial-view-of-a-plane-wing-32875-large.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">Tentang<br>ACEPEDIA</h1>
+            <p class="hero-subtitle">Platform referensi kedirgantaraan terdepan di Indonesia. Menghubungkan para profesional, enthusiast, dan akademisi aerospace engineering.</p>
+        </div>
+        <div class="scroll-indicator" id="scrollIndicator"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb"><div class="container"><a href="index.html">Beranda</a><i class="fas fa-chevron-right"></i><span>Tentang Kami</span></div></div>
+
+    <!-- ==================== OUR STORY ==================== -->
+    <section class="story-section">
+        <div class="container">
+            <div class="story-grid">
+                <div class="story-text">
+                    <span class="section-badge">Our Story</span>
+                    <h2>Perjalanan Kami</h2>
+                    <div class="title-line-left"></div>
+                    <p>ACEPEDIA lahir dari sebuah visi sederhana: membuat pengetahuan aerospace engineering dapat diakses oleh semua orang di Indonesia. Berawal dari komunitas diskusi kecil pada tahun 2024, kami berkembang menjadi platform referensi yang dipercaya oleh ribuan profesional, mahasiswa, dan penggemar penerbangan.</p>
+                    <p>Nama "ACEPEDIA" terinspirasi dari kata "Ace" — julukan bagi pilot terbaik — dan "Encyclopedia". Kami percaya bahwa setiap orang berhak mendapatkan akses ke informasi kedirgantaraan yang akurat, mendalam, dan mudah dipahami.</p>
+                    <p>Saat ini, ACEPEDIA telah menjadi rumah bagi lebih dari <strong>150+ artikel</strong>, <strong>48+ profil pesawat</strong>, dan <strong>12.000+ anggota komunitas</strong> yang tersebar di seluruh Indonesia dan mancanegara.</p>
+                </div>
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?w=500&h=400&fit=crop" alt="Aerospace team" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== MISI & VISI ==================== -->
+    <section class="mission-vision alt-bg">
+        <div class="container">
+            <div class="mv-grid">
+                <div class="mv-card">
+                    <i class="fas fa-eye"></i>
+                    <h3>Visi</h3>
+                    <p>Menjadi pusat referensi aerospace engineering nomor satu di Asia Tenggara, serta mencetak generasi baru insinyur kedirgantaraan Indonesia yang berdaya saing global.</p>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-bullseye"></i>
+                    <h3>Misi</h3>
+                    <ul>
+                        <li>Menyediakan konten aerospace yang akurat dan mendalam</li>
+                        <li>Membangun komunitas enthusiast dan profesional penerbangan</li>
+                        <li>Mendorong minat generasi muda terhadap aerospace engineering</li>
+                        <li>Menjembatani industri dan akademisi kedirgantaraan</li>
+                    </ul>
+                </div>
+                <div class="mv-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Tujuan 2026-2030</h3>
+                    <ul>
+                        <li>50.000+ anggota komunitas aktif</li>
+                        <li>500+ artikel dan whitepapers</li>
+                        <li>Kerjasama dengan 10+ universitas dan perusahaan aerospace</li>
+                        <li>Peluncuran platform pembelajaran online aerospace</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NILAI KAMI ==================== -->
+    <section class="values-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Core Values</span>
+                <h2 class="section-title">Nilai yang Kami Pegang</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-microscope"></i>
+                    <h3>Akurasi</h3>
+                    <p>Setiap informasi yang kami sajikan melalui verifikasi ketat dari sumber terpercaya dan praktisi aerospace.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Aksesibilitas</h3>
+                    <p>Pengetahuan aerospace bukan hanya untuk insinyur, tapi untuk semua orang yang ingin belajar.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Inovasi</h3>
+                    <p>Kami terus berinovasi dalam penyajian konten dan fitur untuk pengalaman belajar yang lebih baik.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Komunitas</h3>
+                    <p>Kami percaya bahwa kolaborasi dan berbagi pengetahuan adalah kunci kemajuan aerospace Indonesia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TIM KAMI ==================== -->
+    <section class="team-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Our Team</span>
+                <h2 class="section-title">Tim di Balik ACEPEDIA</h2>
+                <div class="title-line"></div>
+                <p class="section-subtitle">Profesional dan enthusiast aerospace yang berdedikasi</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-astronaut"></i></div>
+                    <h3>Dr. Andi Wijaya</h3>
+                    <span class="team-role">Founder & Editor-in-Chief</span>
+                    <p>Praktisi aerospace engineering dengan pengalaman 15 tahun di industri penerbangan.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-ninja"></i></div>
+                    <h3>Capt. Budi Santoso</h3>
+                    <span class="team-role">Aviation Consultant</span>
+                    <p>Pilot senior dengan ribuan jam terbang, spesialis prosedur dan keselamatan penerbangan.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Siti Rahma, S.T.</h3>
+                    <span class="team-role">Content Manager</span>
+                    <p>Lulusan aerospace engineering ITB, pengelola konten dan kurikulum pembelajaran.</p>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar"><i class="fas fa-user-cog"></i></div>
+                    <h3>Rangga Putra</h3>
+                    <span class="team-role">Technical Writer</span>
+                    <p>Aviation enthusiast dengan spesialisasi sejarah dan teknologi pesawat militer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== STATISTIK ==================== -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="150">0</span>
+                    <span class="stat-label">Artikel</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="48">0</span>
+                    <span class="stat-label">Profil Pesawat</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="12000">0</span>
+                    <span class="stat-label">Anggota Komunitas</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="24">0</span>
+                    <span class="stat-label">Kontributor Aktif</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== KERJASAMA & MITRA ==================== -->
+    <section class="partners-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Partnerships</span>
+                <h2 class="section-title">Mitra & Kolaborator</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="partners-grid">
+                <div class="partner-card"><i class="fas fa-university"></i><span>Institut Teknologi Bandung</span></div>
+                <div class="partner-card"><i class="fas fa-university"></i><span>UGM Aerospace</span></div>
+                <div class="partner-card"><i class="fas fa-plane"></i><span>Garuda Indonesia</span></div>
+                <div class="partner-card"><i class="fas fa-industry"></i><span>PT Dirgantara Indonesia</span></div>
+                <div class="partner-card"><i class="fas fa-chalkboard-user"></i><span>Indonesia Aviation Club</span></div>
+                <div class="partner-card"><i class="fas fa-newspaper"></i><span>Aviation News ID</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== HUBUNGI KAMI ==================== -->
+    <section class="contact-section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Get in Touch</span>
+                <h2 class="section-title">Hubungi Kami</h2>
+                <div class="title-line"></div>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>hello@acepedia.com</p>
+                    <p>redaksi@acepedia.com</p>
+                </div>
+                <div class="contact-info-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <h3>Telepon</h3>
+                    <p>+62 21 1234 5678</p>
+                    <p>+62 812 3456 7890</p>
+                </div>
+                <div class="contact-info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Alamat</h3>
+                    <p>Jakarta Aerospace Hub</p>
+                    <p>Jl. Gatot Subroto No. 123</p>
+                    <p>Jakarta Selatan, 12950</p>
+                </div>
+                <div class="contact-info-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Jam Operasional</h3>
+                    <p>Senin - Jumat: 09:00 - 17:00</p>
+                    <p>Sabtu - Minggu: Tutup</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER ==================== -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <i class="fas fa-paper-plane"></i>
+                <h3>Bergabung dengan Komunitas ACE</h3>
+                <p>Dapatkan update artikel eksklusif, analisis aerospace, dan berita industri setiap minggu.</p>
+                <form id="newsletterForm">
+                    <input type="email" id="newsEmail" placeholder="Email profesional Anda" required>
+                    <button type="submit">Berlangganan <i class="fas fa-arrow-right"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-logo">ACEPEDIA</h3>
+                    <p class="footer-desc">Platform referensi kedirgantaraan terdepan untuk para profesional dan penggemar aerospace engineering.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Eksplorasi</h4>
+                    <ul>
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="manufacturers.html">Manufaktur</a></li>
+                        <li><a href="history.html">Sejarah</a></li>
+                        <li><a href="guides.html">Panduan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Sumber Daya</h4>
+                    <ul>
+                        <li><a href="glossary.html">Glosarium</a></li>
+                        <li><a href="whitepapers.html">Whitepapers</a></li>
+                        <li><a href="webinar.html">Webinar</a></li>
+                        <li><a href="careers.html">Karir</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Kontak</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-envelope"></i> hello@acepedia.com</li>
+                        <li><i class="fas fa-phone"></i> +62 21 1234 5678</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Jakarta Aerospace Hub</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ACEPEDIA. All rights reserved. For the Aces of the Skies.</p>
+                <div class="footer-links">
+                    <a href="privacy.html">Privacy Policy</a>
+                    <a href="terms.html">Terms of Use</a>
+                    <a href="sitemap.html">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+    <script>
+        // ==================== LOADING SCREEN ====================
+        window.addEventListener('load', () => {
+            const ls = document.getElementById('loadingScreen');
+            let p = 0;
+            const pb = document.querySelector('.progress-bar');
+            const int = setInterval(() => {
+                p += Math.random() * 20;
+                if (p >= 100) {
+                    p = 100;
+                    clearInterval(int);
+                    setTimeout(() => {
+                        ls.style.opacity = '0';
+                        setTimeout(() => ls.style.display = 'none', 500);
+                    }, 500);
+                }
+                if (pb) pb.style.width = p + '%';
+            }, 200);
+        });
+
+        // ==================== ANIMASI STATISTIK ====================
+        function animateStats() {
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const target = parseFloat(stat.dataset.target);
+                let current = 0;
+                const increment = target / 50;
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        stat.textContent = Math.floor(current);
+                        requestAnimationFrame(update);
+                    } else {
+                        stat.textContent = target.toLocaleString();
+                    }
+                };
+                update();
+            });
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting) {
+                animateStats();
+                statsObserver.disconnect();
+            }
+        });
+        const statsSection = document.querySelector('.stats-section');
+        if (statsSection) statsObserver.observe(statsSection);
+
+        // ==================== DARK MODE ====================
+        const darkToggle = document.getElementById('darkModeToggle');
+        darkToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = darkToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            darkToggle.querySelector('i').classList.remove('fa-moon');
+            darkToggle.querySelector('i').classList.add('fa-sun');
+        }
+
+        // ==================== SCROLL INDICATOR ====================
+        document.getElementById('scrollIndicator')?.addEventListener('click', () => {
+            document.querySelector('.story-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // ==================== BACK TO TOP ====================
+        const backBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backBtn.classList.add('visible');
+            } else {
+                backBtn.classList.remove('visible');
+            }
+        });
+        backBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ==================== HEADER SCROLL EFFECT ====================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ==================== MOBILE NAVIGATION ====================
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        hamburger?.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger?.classList.remove('active');
+                navMenu?.classList.remove('active');
+            });
+        });
+
+        // ==================== NEWSLETTER FORM ====================
+        const newsletterForm = document.getElementById('newsletterForm');
+        newsletterForm?.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('newsEmail').value;
+            if (email) {
+                alert(`Terima kasih! Email ${email} telah terdaftar. Konten eksklusif akan dikirim ke inbox Anda.`);
+                newsletterForm.reset();
+            }
+        });
+    </script>
+</body>
+</html>
